@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Explore subjects · SYNAPSE{% endblock %}
+
+{% block content %}
+<section class="subject-intro">
+  <div class="container">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Curated learning investigations</p>
+    <h1>Choose a subject.<br><span class="gradient-text">Follow the connections.</span></h1>
+    <p class="subject-lede">Each short assessment explores individual concepts, how they connect, how they work together, and whether the same reasoning carries into a new context.</p>
+  </div>
+</section>
+
+<section class="subject-catalog" aria-labelledby="subject-list-heading">
+  <div class="container">
+    <div class="subject-catalog-heading">
+      <div>
+        <p class="eyebrow">Three starting points</p>
+        <h2 id="subject-list-heading">Pick the ideas you want to investigate</h2>
+      </div>
+      <p>Every sequence is a research prototype, not a course grade or diagnosis.</p>
+    </div>
+    <div class="subject-grid">
+      {% for assessment in assessments %}
+        <article class="subject-card">
+          <div class="subject-card-meta">
+            <span>{{ assessment.subject }}</span>
+            <span>4 phases</span>
+          </div>
+          <h3>{{ assessment.title }}</h3>
+          <p class="subject-topic">{{ assessment.content.topic }}</p>
+          <p>{{ assessment.content.description }}</p>
+          <div class="subject-concepts" aria-label="Concepts in this assessment">
+            {% for concept in assessment.content.concepts %}
+              <span>{{ concept.name }}</span>
+            {% endfor %}
+          </div>
+          <p class="subject-objective"><strong>Learning objective</strong>{{ assessment.content.learning_objective }}</p>
+          <a class="button button-primary" href="{{ url_for('assessment', slug=assessment.slug) }}">Explore this assessment <span aria-hidden="true">↗</span></a>
+        </article>
+      {% endfor %}
+    </div>
+    <p class="subject-prototype-note">These curated tasks and automated scoring rules have not been expert-validated. Results are provisional observations based only on your responses.</p>
+  </div>
+</section>
+{% endblock %}

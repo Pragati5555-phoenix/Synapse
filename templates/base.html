@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaff">
+  <meta name="description" content="SYNAPSE explores how learners connect concepts and transfer knowledge to unfamiliar problems.">
+  <title>{% block title %}SYNAPSE · Connect what you know{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Synapse home">
+        <svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M11 11 28 17M11 29l17-6M11 11v18M28 17v6" />
+          <circle cx="10" cy="10" r="4" /><circle cx="29" cy="17" r="4" />
+          <circle cx="10" cy="30" r="4" /><circle cx="29" cy="23" r="4" />
+        </svg>
+        <span>synapse<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('explore') }}" {% if request.endpoint in ('explore', 'assessment_catalog', 'assessment') %}aria-current="page"{% endif %}>Explore</a>
+        <a href="{{ url_for('index') }}#how-it-works">How It Works</a>
+        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About &amp; Research</a>
+      </nav>
+      <a class="button button-nav" href="{{ url_for('assessment_catalog') }}">Start Exploring <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="{{ url_for('index') }}" aria-label="Synapse home">
+        <svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M11 11 28 17M11 29l17-6M11 11v18M28 17v6" />
+          <circle cx="10" cy="10" r="4" /><circle cx="29" cy="17" r="4" />
+          <circle cx="10" cy="30" r="4" /><circle cx="29" cy="23" r="4" />
+        </svg>
+        <span>synapse<span class="brand-period">.</span></span>
+      </a>
+      <p class="footer-description">An educational research prototype<br>ConstructEd 2026 project</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="{{ url_for('about') }}">About &amp; Research</a>
+        <a href="{{ url_for('about') }}#privacy">Privacy</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>Curiosity over scores. Understanding over memorization.</span>
+      <span>© ConstructEd 2026</span>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

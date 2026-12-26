@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}About &amp; Research · SYNAPSE{% endblock %}
+
+{% block content %}
+<section class="simple-hero research-hero">
+  <div class="container narrow">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> About the project · Research and evaluation</p>
+    <h1>Make the reasoning visible—not just the answer.</h1>
+    <p class="hero-description">
+      SYNAPSE is an educational research prototype exploring how students
+      understand concepts, connect them, combine them, and use them in new
+      situations. The page distinguishes research context from project
+      hypotheses and features that have actually been built.
+    </p>
+    <p class="research-status"><strong>Project status:</strong> Prototype implemented. A pilot is proposed, but has not been conducted. There are no participant data or effectiveness findings to report.</p>
+    <div class="research-status-grid" aria-label="Evidence and project status">
+      <article class="research-status-card">
+        <span class="research-status-tag">Established research context</span>
+        <p>Research treats learning and transfer as dependent on what is learned and the context where it is applied. This informs our questions; it does not validate SYNAPSE.</p>
+      </article>
+      <article class="research-status-card" data-kind="hypothesis">
+        <span class="research-status-tag">Project hypothesis</span>
+        <p>Separating task types may make it easier to see where performance changes and suggest more focused practice. This hypothesis remains untested.</p>
+      </article>
+      <article class="research-status-card" data-kind="implemented">
+        <span class="research-status-tag">Implemented prototype</span>
+        <p>Curated subject tasks, explicit scoring rules, saved responses, provisional interpretations, and four types of targeted practice.</p>
+      </article>
+      <article class="research-status-card" data-kind="planned">
+        <span class="research-status-tag">Planned evaluation</span>
+        <p>A small, exploratory study with volunteer students is proposed below. No study has started.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="simple-content research-content">
+  <div class="container narrow">
+    <nav class="research-toc" aria-label="Research page contents">
+      <h2>On this page</h2>
+      <ol class="research-toc-list">
+        <li><a href="#problem">The educational problem</a></li>
+        <li><a href="#correctness">Why correctness is not the whole picture</a></li>
+        <li><a href="#integration">Individual knowledge and integration</a></li>
+        <li><a href="#framework">The four-phase framework</a></li>
+        <li><a href="#interpretations">How interpretations are generated</a></li>
+        <li><a href="#interventions">Targeted practice</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#pilot">Proposed pilot study</a></li>
+        <li><a href="#future">Future research</a></li>
+      </ol>
+    </nav>
+
+    <section class="research-section" id="problem" aria-labelledby="problem-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">01</span>
+        <div>
+          <span class="research-section-tag">The question</span>
+          <h2 id="problem-heading">The educational problem</h2>
+        </div>
+      </header>
+      <p>Many assessments show whether a response met a criterion. When a student has difficulty with a new problem, that result alone may not show whether the obstacle was a missing concept, a missed relationship, combining ideas, or recognizing a familiar relationship in a different setting.</p>
+      <p>SYNAPSE investigates whether a short sequence of different tasks can make those distinctions more visible. It is a research question—not an established capability of this prototype.</p>
+      <div class="research-callout" data-kind="hypothesis">
+        <strong>Project hypothesis</strong>
+        <p>Evidence from distinct task types may help learners and educators form a more specific, useful next question than a single overall correct/incorrect result.</p>
+      </div>
+    </section>
+
+    <section class="research-section" id="correctness" aria-labelledby="correctness-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">02</span>
+        <div>
+          <span class="research-section-tag">Assessment design</span>
+          <h2 id="correctness-heading">Why correctness is not the whole picture</h2>
+        </div>
+      </header>
+      <p>Correctness is useful evidence about performance on a task. But the same incorrect final answer could follow from different reasoning paths—for example, not knowing a concept, choosing an unsuitable relationship, or making a calculation slip. A correct answer may also come from a memorized procedure that does not transfer to a changed context.</p>
+      <p>These are possibilities to investigate, not conclusions that can be drawn from an answer alone. SYNAPSE therefore records task type, response, and rubric criteria separately, then presents interpretations as provisional.</p>
+    </section>
+
+    <section class="research-section" id="integration" aria-labelledby="integration-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">03</span>
+        <div>
+          <span class="research-section-tag">What we mean</span>
+          <h2 id="integration-heading">Individual knowledge and knowledge integration</h2>
+        </div>
+      </header>
+      <div class="research-compare-grid">
+        <article class="research-card">
+          <h3>Understanding individual concepts</h3>
+          <p>Can a student explain or use one prerequisite idea in a direct, focused task?</p>
+        </article>
+        <article class="research-card">
+          <h3>Recognizing relationships</h3>
+          <p>Can the student identify how two or more ideas relate and when that relationship matters?</p>
+        </article>
+        <article class="research-card">
+          <h3>Integrating concepts</h3>
+          <p>Can the student select and coordinate multiple relevant ideas to solve a combined problem?</p>
+        </article>
+        <article class="research-card">
+          <h3>Transferring to a new context</h3>
+          <p>Can the student recognize and use the underlying relationship when the situation changes?</p>
+        </article>
+      </div>
+      <aside class="research-context">
+        <h3>Established research context</h3>
+        <p>Research syntheses address how learners, prior knowledge, and contexts shape learning. Work on far transfer also emphasizes that transfer depends on what changes between the learning and application situations. These sources motivate careful task design; they do not establish that SYNAPSE can diagnose a learner’s reasoning.</p>
+        <ul class="research-citations" aria-label="Selected research sources">
+          <li>
+            <cite>National Academies of Sciences, Engineering, and Medicine. (2018). <em>How People Learn II: Learners, Contexts, and Cultures.</em></cite>
+            <a href="https://doi.org/10.17226/24783">https://doi.org/10.17226/24783</a>
+          </li>
+          <li>
+            <cite>Barnett, S. M., &amp; Ceci, S. J. (2002). When and where do we apply what we learn? A taxonomy for far transfer. <em>Psychological Bulletin, 128</em>(4), 612–637.</cite>
+            <a href="https://doi.org/10.1037/0033-2909.128.4.612">https://doi.org/10.1037/0033-2909.128.4.612</a>
+          </li>
+        </ul>
+        <p class="research-citation-note">These works provide background for the research question. Neither evaluates SYNAPSE or validates its assessment rules.</p>
+      </aside>
+    </section>
+
+    <section class="research-section" id="framework" aria-labelledby="framework-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">04</span>
+        <div>
+          <span class="research-section-tag">Implemented prototype</span>
+          <h2 id="framework-heading">The four-phase assessment framework</h2>
+        </div>
+      </header>
+      <p>Each curated subject module moves from individual concepts toward independent application. Tasks and scoring criteria are stored with the educational content rather than generated at runtime.</p>
+      <ol class="research-phase-grid">
+        <li><span>01</span><div><h3>Concept check</h3><p>Answer focused questions about prerequisite ideas one at a time.</p></div></li>
+        <li><span>02</span><div><h3>Connection check</h3><p>Identify or explain relationships between the assessed ideas.</p></div></li>
+        <li><span>03</span><div><h3>Integration challenge</h3><p>Choose an approach, combine relevant concepts, and explain a solution.</p></div></li>
+        <li><span>04</span><div><h3>Transfer challenge</h3><p>Apply the underlying relationship in a different practical context.</p></div></li>
+      </ol>
+      <p class="research-inline-link"><a class="text-link" href="{{ url_for('assessment_catalog') }}">Explore the assessment modules <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="research-section" id="interpretations" aria-labelledby="interpretations-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">05</span>
+        <div>
+          <span class="research-section-tag">Implemented prototype</span>
+          <h2 id="interpretations-heading">How diagnostic interpretations are generated</h2>
+        </div>
+      </header>
+      <p>The prototype applies documented, rule-based scoring to responses and rubric criteria. It looks for patterns across multiple tasks in relevant phases; one incorrect response is not enough to assign a pattern. Different patterns may appear together.</p>
+      <ul class="research-bullet-list">
+        <li>Concept responses can provide evidence about foundational understanding.</li>
+        <li>Connection interpretations require concept evidence and completed relationship tasks.</li>
+        <li>Integration interpretations require concept and connection evidence as well as completed integration tasks.</li>
+        <li>Transfer interpretations require successful performance on the assessed integration tasks and completed transfer tasks.</li>
+      </ul>
+      <p>If the relevant responses are incomplete, the results say <q>Not enough evidence yet.</q> The prototype does not calculate an intelligence score or a general mastery percentage. Its rules and automatic checks are not expert-validated and cannot establish why a response occurred.</p>
+      <details class="research-method-details">
+        <summary>Read the current prototype thresholds</summary>
+        <ul>
+          <li><strong>Possible foundational pattern:</strong> all three concept tasks answered, with at most one meeting its criteria.</li>
+          <li><strong>Possible connection pattern:</strong> at least two of three concept tasks meet criteria, and all three connection tasks are answered with at most one meeting criteria.</li>
+          <li><strong>Possible integration pattern:</strong> at least two of three concept tasks and two of three connection tasks meet criteria; both integration tasks are answered and neither meets criteria.</li>
+          <li><strong>Possible transfer pattern:</strong> both integration tasks meet criteria; both transfer tasks are answered and neither meets criteria.</li>
+          <li><strong>Broad evidence across assessed tasks:</strong> all tasks are answered, at least two of three concept and connection tasks meet criteria, and both integration and transfer tasks meet criteria.</li>
+        </ul>
+        <p>These are prototype decision rules, not validated thresholds for student ability.</p>
+      </details>
+    </section>
+
+    <section class="research-section" id="interventions" aria-labelledby="interventions-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">06</span>
+        <div>
+          <span class="research-section-tag">Implemented prototype</span>
+          <h2 id="interventions-heading">Why targeted practice is included</h2>
+        </div>
+      </header>
+      <p>When stored evidence supports a provisional pattern, the prototype offers practice aimed at that task type. The purpose is to give the learner a focused next activity—not to claim that a category is a diagnosis or that the activity will be effective.</p>
+      <ul class="research-bullet-list">
+        <li><strong>Foundation repair:</strong> revisit an individual concept with an explanation, example, and practice.</li>
+        <li><strong>Connection building:</strong> compare and match explicitly defined relationships.</li>
+        <li><strong>Integration practice:</strong> use structured steps before trying a similar combined problem independently.</li>
+        <li><strong>Transfer practice:</strong> identify relevant concepts in a new context and reflect on how it differs.</li>
+      </ul>
+      <p>Optional hints are recorded. Assisted practice is distinguished from independent responses, and a separate reassessment is available after practice. Any difference between responses is an observation, not evidence that the intervention caused a change.</p>
+    </section>
+
+    <section class="research-section" id="limitations" aria-labelledby="limitations-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">07</span>
+        <div>
+          <span class="research-section-tag">What this cannot establish</span>
+          <h2 id="limitations-heading">Current limitations</h2>
+        </div>
+      </header>
+      <ul class="research-limitations">
+        <li><strong>Small task sets:</strong> a few questions provide limited evidence about a learner’s knowledge or performance in other situations.</li>
+        <li><strong>Provisional rules:</strong> an interpretation can be wrong, and the current thresholds have not been validated with students or educators.</li>
+        <li><strong>Many influences on performance:</strong> prior instruction, language, familiarity, stress, accessibility, time, and chance can all affect a response.</li>
+        <li><strong>Open-ended reasoning:</strong> automated phrase and key-idea checks may miss valid explanations or accept incomplete ones; nuanced reasoning is difficult to score reliably.</li>
+        <li><strong>No causal evidence:</strong> a change between assessments cannot be attributed to targeted practice without an appropriate study design and comparison.</li>
+        <li><strong>Limited generalizability:</strong> the three curated subject modules are a prototype, not a representative sample of curricula or learners.</li>
+      </ul>
+      <p>For these reasons, SYNAPSE describes evidence from a particular attempt and avoids presenting its observations as fixed traits.</p>
+    </section>
+
+    <section class="research-section" id="pilot" aria-labelledby="pilot-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">08</span>
+        <div>
+          <span class="research-section-tag">Planned evaluation · Not yet conducted</span>
+          <h2 id="pilot-heading">Proposed exploratory pilot</h2>
+        </div>
+      </header>
+      <p>A small pilot could test whether students can use the tasks and whether the collected evidence is understandable and useful. It would be exploratory: it would not establish effectiveness or support broad claims about student populations.</p>
+      <div class="research-callout" data-kind="planned">
+        <strong>Participants and safeguards</strong>
+        <p>Recruit volunteer students only after appropriate institutional review and informed-consent procedures. Participation would be optional and unrelated to grades; follow applicable requirements for assent and guardian permission when participants are minors. Collect only necessary information and explain how responses will be stored and used.</p>
+      </div>
+      <ol class="research-pilot-steps">
+        <li><span>1</span><div><h3>Initial assessment</h3><p>Students complete concept, connection, integration, and transfer tasks in one subject module.</p></div></li>
+        <li><span>2</span><div><h3>Targeted practice</h3><p>Offer a practice activity based on the rule-based evidence pattern, and record optional hint use and assisted versus independent work.</p></div></li>
+        <li><span>3</span><div><h3>Comparable reassessment</h3><p>Use different but comparable unfamiliar tasks that assess the same underlying relationships, rather than simply repeating the original questions.</p></div></li>
+        <li><span>4</span><div><h3>Student feedback</h3><p>Ask students whether the tasks, interpretations, and recommended practice were clear, relevant, and fair.</p></div></li>
+      </ol>
+      <h3 class="research-subheading">Potential measurements</h3>
+      <ul class="research-measures">
+        <li>Independent-task correctness, reported by task type</li>
+        <li>Reasoning quality scored with a shared rubric</li>
+        <li>Concept integration performance</li>
+        <li>Hint use and assisted versus independent completion</li>
+        <li>Observed differences between initial and reassessment tasks</li>
+        <li>Student feedback on clarity, relevance, and fairness</li>
+      </ul>
+      <p>Results should be reported descriptively, including incomplete responses. A second scorer could review a sample of open-ended responses to examine scoring consistency. Differences between assessments would be reported as observed changes only; a later, appropriately designed comparison study would be needed to investigate intervention effects.</p>
+    </section>
+
+    <section class="research-section" id="future" aria-labelledby="future-heading">
+      <header class="research-section-heading">
+        <span class="research-section-number">09</span>
+        <div>
+          <span class="research-section-tag">Future research</span>
+          <h2 id="future-heading">What should be studied next</h2>
+        </div>
+      </header>
+      <ul class="research-bullet-list">
+        <li>Review the curated questions and scoring criteria with educators and subject-matter specialists.</li>
+        <li>Test whether independent reviewers apply the open-ended rubrics consistently, and improve criteria where they disagree.</li>
+        <li>Study whether task patterns are stable across alternate problems and contexts.</li>
+        <li>Evaluate accessibility, language demands, and fairness for students with different learning needs and backgrounds.</li>
+        <li>Only after feasibility and measurement work, consider a larger comparison study to test whether targeted practice contributes to learning outcomes.</li>
+      </ul>
+    </section>
+
+    <section class="privacy-block research-privacy" id="privacy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy in this prototype</h2>
+      <p>The local prototype stores assessment content and attempt responses in SQLite. Avoid entering information that identifies you. Any future study would need a separate, reviewed data-handling plan and appropriate consent before collecting research data.</p>
+    </section>
+
+    <a class="text-link research-home-link" href="{{ url_for('index') }}">Back to the homepage <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}

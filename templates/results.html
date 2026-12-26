@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Your learning evidence · SYNAPSE{% endblock %}
+
+{% block content %}
+<section class="results-intro">
+  <div class="container assessment-container">
+    <a class="assessment-back-link" href="{{ url_for('assessment_catalog') }}">← Choose another subject</a>
+    <p class="eyebrow">{{ assessment.subject }} · Your assessment review</p>
+    <h1>Let's connect the dots.</h1>
+    <p class="assessment-lede">{{ assessment.title }} · These observations describe this attempt only. They are provisional, not a diagnosis or a fixed description of your abilities.</p>
+    {% if observations.evidence_notice %}
+      <p class="evidence-notice" role="status">{{ observations.evidence_notice }} Complete more tasks in a future attempt to make phase patterns more informative.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="results-body">
+  <div class="container assessment-container">
+    <section class="results-dashboard-section" aria-labelledby="summary-heading">
+      <div class="results-section-heading">
+        <p class="eyebrow">Personalized summary</p>
+        <h2 id="summary-heading">{{ dashboard.summary.message }}</h2>
+      </div>
+      {% if dashboard.summary.evidence %}
+        <p class="summary-evidence"><strong>What supports this:</strong> {{ dashboard.summary.evidence }}</p>
+      {% endif %}
+    </section>
+
+    <section class="results-dashboard-section" aria-labelledby="learning-evidence-heading">
+      <div class="results-section-heading">
+        <p class="eyebrow">Your responses, phase by phase</p>
+        <h2 id="learning-evidence-heading">Learning evidence</h2>
+        <p>Task counts are shown directly; no mastery percentage is inferred.</p>
+      </div>
+      <div class="learning-evidence-grid">
+        {% for card in dashboard.phase_cards %}
+          <article class="learning-evidence-card" data-status="{{ card.status_class }}">
+            <div class="learning-evidence-card-heading">
+              <h3>{{ card.title }}</h3>
+              <span class="evidence-status-badge" data-status="{{ card.status_class }}">{{ card.status }}</span>
+            </div>
+            <dl class="evidence-counts">
+              <div>
+                <dt>Tasks completed</dt>
+                <dd>{{ card.completed }}</dd>
+              </div>
+              <div>
+                <dt>Correct responses</dt>
+                <dd>{{ card.correct }} tasks met criteria</dd>
+              </div>
+            </dl>
+            <p>{{ card.explanation }}</p>
+          </article>
+        {% endfor %}
+      </div>
+      <details class="results-method-note">
+        <summary>How to read these observations</summary>
+        <p>{{ observations.scoring_note }}</p>
+      </details>
+    </section>
+
+    {% set map_id = "results-map" %}
+    {% include "_knowledge_map_graph.html" %}
+
+    <section class="results-dashboard-section" aria-labelledby="difficulty-heading">
+      <div class="results-section-heading">
+        <p class="eyebrow">Evidence, not a label</p>
+        <h2 id="difficulty-heading">Where the difficulty appeared</h2>
+      </div>
+      {% if dashboard.difficulty.patterns %}
+        <div class="difficulty-pattern-list">
+          {% for pattern in dashboard.difficulty.patterns %}
+            <article class="difficulty-pattern">
+              <h3>{{ pattern.title }}</h3>
+              <p>{{ pattern.interpretation }}</p>
+              <p class="pattern-evidence"><strong>Evidence from this attempt:</strong> {{ pattern.evidence }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="neutral-observation">{{ dashboard.difficulty.message }}</p>
+      {% endif %}
+    </section>
+
+    <section class="recommendation-card" aria-labelledby="recommendation-heading">
+      <div>
+        <p class="eyebrow">A focused next step</p>
+        <h2 id="recommendation-heading">{{ recommendation.title }}</h2>
+        <p>{{ recommendation.activity }}</p>
+        <p class="recommendation-evidence"><strong>Why this fits:</strong> {{ recommendation.evidence }}</p>
+        {% if intervention_link %}
+          <a class="button button-primary" href="{{ intervention_link }}">Practise this skill with guidance <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="reassessment-card" aria-labelledby="reassessment-heading">
+      <div>
+        <p class="eyebrow">Keep exploring</p>
+        <h2 id="reassessment-heading">Try the same ideas in a different problem.</h2>
+        <p>This is a new, comparable challenge—not a repeat of the assessment. One additional response can add context, but it is not a measure of improvement on its own.</p>
+      </div>
+      <a class="button button-primary button-large" href="{{ url_for('follow_up_challenge', slug=assessment.slug) }}">Try a New Challenge <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="answer-review" aria-labelledby="review-heading">
+      <div class="results-section-heading">
+        <p class="eyebrow">Your work matters</p>
+        <h2 id="review-heading">Review every answer</h2>
+        <p>“Needs review” means an automated key-idea check did not match. It does not mean your full reasoning has been judged.</p>
+      </div>
+      {% for phase in phases %}
+        <section class="review-phase" aria-labelledby="review-phase-{{ phase.id }}">
+          <header class="review-phase-heading">
+            <span class="phase-number">{{ phase.number }}</span>
+            <h3 id="review-phase-{{ phase.id }}">{{ phase.title }}</h3>
+          </header>
+          {% for task in phase.tasks %}
+            <article class="review-task">
+              <div class="review-task-title">
+                <h4>{{ task.prompt }}</h4>
+                {% if task.correctness is none %}
+                  <span class="review-status status-unanswered">Not answered</span>
+                {% elif task.correctness %}
+                  <span class="review-status status-met">Key criteria met</span>
+                {% else %}
+                  <span class="review-status status-revisit">Review the reasoning</span>
+                {% endif %}
+              </div>
+              <dl class="response-review">
+                {% for label, value in task.response_display %}
+                  <div>
+                    <dt>{{ label }}</dt>
+                    <dd>{{ value }}</dd>
+                  </div>
+                {% endfor %}
+              </dl>
+              {% if task.criteria %}
+                <ul class="criteria-review" aria-label="Scoring criteria">
+                  {% for criterion, met in task.criteria.items() %}
+                    <li>
+                      <span>{{ criterion|replace("_", " ")|title }}</span>
+                      {% if met is none %}<b>Not submitted</b>
+                      {% elif met %}<b>Met</b>
+                      {% else %}<b>Needs review</b>{% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              <details class="reasoning-review">
+                <summary>Review the key idea</summary>
+                <p><strong>Example answer:</strong> {{ task.correct_answer }}</p>
+                <p>{{ task.review }}</p>
+              </details>
+            </article>
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </section>
+    <div class="results-footer-note">
+      <p>SYNAPSE provides evidence-based observations about this attempt, not medical or psychological facts. A teacher, learner, or researcher should consider context and the full responses.</p>
+      <a class="button button-quiet" href="{{ url_for('assessment_catalog') }}">Choose another subject <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.31.0/dist/cytoscape.min.js" defer></script>
+<script src="{{ url_for('static', filename='js/knowledge_map.js') }}" defer></script>
+{% endblock %}

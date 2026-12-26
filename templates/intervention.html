@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% from "assessment_macros.html" import task_card %}
+
+{% block title %}{{ page.content.title }} · SYNAPSE{% endblock %}
+
+{% block content %}
+<section class="assessment-intro intervention-intro">
+  <div class="container assessment-container">
+    <a class="assessment-back-link" href="{{ source_url }}">← Back to your evidence</a>
+    <p class="eyebrow">{{ assessment.subject }} · Targeted learning practice</p>
+    <h1>{{ page.content.title }}</h1>
+    <p class="assessment-lede">{{ page.content.introduction }}</p>
+    {% if page.source_pattern.interpretation %}
+      <p class="intervention-evidence"><strong>Why this practice was suggested:</strong> {{ page.source_pattern.interpretation }} This is a provisional observation from your earlier responses, not a diagnosis.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="assessment-body intervention-body">
+  <div class="container assessment-container">
+    {% if error %}
+      <div class="form-error" role="alert" tabindex="-1" data-focus-on-load>{{ error }}</div>
+    {% endif %}
+
+    {% if page.content.category == "foundation-repair" %}
+      <section class="intervention-content-card" aria-labelledby="concept-review-heading">
+        <p class="eyebrow">One idea at a time</p>
+        <h2 id="concept-review-heading">Concepts to revisit</h2>
+        {% if page.review_concepts %}
+          <ul class="intervention-concept-list">
+            {% for concept in page.review_concepts %}
+              <li><strong>{{ concept.name }}</strong><span>{{ concept.description }}</span></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>Your recorded concept responses do not identify one specific concept to revisit. Begin with the short explanation and activities below.</p>
+        {% endif %}
+        <div class="worked-example">
+          <h3>{{ page.content.worked_example.title }}</h3>
+          <ol>
+            {% for step in page.content.worked_example.steps %}
+              <li>{{ step }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+      </section>
+    {% elif page.content.category == "connection-building" %}
+      <section class="intervention-content-card" aria-labelledby="relationship-map-heading">
+        <p class="eyebrow">A map of the assessed ideas</p>
+        <h2 id="relationship-map-heading">How these concepts connect</h2>
+        {% if page.relationships %}
+          <ul class="intervention-relationship-list">
+            {% for relationship in page.relationships %}
+              <li>
+                <div class="relationship-endpoints">
+                  <span>{{ relationship.source }}</span>
+                  <span class="relationship-connector" aria-hidden="true">↔</span>
+                  <span>{{ relationship.target }}</span>
+                </div>
+                <strong>{{ relationship.label }}</strong>
+                <p>{{ relationship.description }}</p>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>The assessment does not define a relationship diagram for this subject.</p>
+        {% endif %}
+        <div class="guided-comparison">
+          <h3>{{ page.content.comparison.title }}</h3>
+          <p><strong>Situation one:</strong> {{ page.content.comparison.first }}</p>
+          <p><strong>Situation two:</strong> {{ page.content.comparison.second }}</p>
+          <p><strong>Compare:</strong> {{ page.content.comparison.prompt }}</p>
+          <p class="why-connection-matters"><strong>Why the connection matters:</strong> {{ page.content.why_it_matters }}</p>
+        </div>
+      </section>
+    {% elif page.content.category == "integration-practice" %}
+      <section class="intervention-content-card" aria-labelledby="reasoning-steps-heading">
+        <p class="eyebrow">A structure for combining ideas</p>
+        <h2 id="reasoning-steps-heading">Work through the reasoning</h2>
+        <ol class="reasoning-step-list">
+          {% for step in page.content.structured_steps %}
+            <li>{{ step }}</li>
+          {% endfor %}
+        </ol>
+        <div class="partial-solution">
+          <h3>{{ page.content.partial_solution.title }}</h3>
+          <p>{{ page.content.partial_solution.prompt }}</p>
+          {% for step in page.content.partial_solution.steps %}
+            <p>{{ step }}</p>
+          {% endfor %}
+        </div>
+      </section>
+    {% elif page.content.category == "transfer-practice" %}
+      <section class="intervention-content-card" aria-labelledby="new-context-heading">
+        <p class="eyebrow">Same ideas, different setting</p>
+        <h2 id="new-context-heading">A new context to explore</h2>
+        <p>{{ page.content.new_context }}</p>
+        <p>Your first activity asks which concepts apply. The next asks you to use them in this new context.</p>
+      </section>
+    {% endif %}
+
+    <section class="intervention-activities" aria-labelledby="practice-heading">
+      <div class="results-section-heading">
+        <p class="eyebrow">Try it yourself</p>
+        <h2 id="practice-heading">Practice activities</h2>
+        <p>Attempt each activity before moving to the independent reassessment. Hints are optional; if you use one, that attempt is recorded as assisted. {% if page.content.category == "transfer-practice" %}Save your reflection as part of this practice.{% endif %}</p>
+      </div>
+      {% for activity in page.activities %}
+        <article class="intervention-activity" aria-labelledby="activity-title-{{ activity.id }}">
+          <div class="intervention-activity-heading">
+            <div>
+              <p class="eyebrow">Activity {{ loop.index }}</p>
+              <h3 id="activity-title-{{ activity.id }}">{{ activity.title }}</h3>
+            </div>
+            <span class="intervention-status">{{ activity.status }}</span>
+          </div>
+          <p>{{ activity.instruction }}</p>
+          {% if page.content.category == "integration-practice" and loop.first %}
+            <p class="partial-solution-note">Use the structure above, then complete the problem in your own words.</p>
+          {% endif %}
+          <form method="post" action="{{ session_url }}" class="intervention-task-form">
+            <input type="hidden" name="activity_id" value="{{ activity.id }}">
+            {{ task_card(activity.task, activity.submitted_form) }}
+            {% if activity.hint_revealed %}
+              <aside class="optional-hint" role="status" aria-label="Optional hint">
+                <strong>Hint</strong>
+                <p>{{ activity.hint }}</p>
+                <span>This hint was opened {{ activity.hint_count }} time{% if activity.hint_count != 1 %}s{% endif %}. A response after opening it is recorded as assisted.</span>
+              </aside>
+            {% endif %}
+            {% if activity.latest_attempt %}
+              <p class="attempt-status" role="status">
+                <strong>{{ activity.status }}.</strong> Latest response: {{ activity.support_label|lower }}.
+              </p>
+            {% endif %}
+            <div class="intervention-form-actions">
+              {% if not activity.hint_revealed %}
+                <button class="button button-quiet" type="submit" name="action" value="reveal_hint" data-loading-label="Opening hint...">Show optional hint</button>
+              {% endif %}
+              <button class="button button-primary" type="submit" name="action" value="submit_activity" data-loading-label="Saving your response...">
+                {% if activity.submitted %}Save another attempt{% else %}Save my response{% endif %}
+              </button>
+            </div>
+          </form>
+        </article>
+      {% endfor %}
+    </section>
+
+    {% if page.content.category == "transfer-practice" %}
+      <section class="intervention-content-card reflection-card" aria-labelledby="reflection-heading">
+        <p class="eyebrow">Look back and compare</p>
+        <h2 id="reflection-heading">Reflection</h2>
+        <p>{{ page.content.reflection_prompt }}</p>
+        <form method="post" action="{{ session_url }}">
+          <label class="field-label" for="intervention-reflection">Your reflection</label>
+          <textarea class="response-input" id="intervention-reflection" name="reflection" maxlength="1000" rows="4" required>{{ reflection }}</textarea>
+          <p class="field-help">Save your comparison before the independent reassessment becomes available.</p>
+          <button class="button button-quiet" type="submit" name="action" value="save_reflection" data-loading-label="Saving your reflection...">Save reflection</button>
+          {% if reflection %}<span class="reflection-saved" role="status">Reflection saved.</span>{% endif %}
+        </form>
+      </section>
+    {% endif %}
+
+    <section class="independent-reassessment" aria-labelledby="reassessment-heading">
+      <p class="eyebrow">No hints for this check</p>
+      <h2 id="reassessment-heading">{{ page.content.reassessment.title }}</h2>
+      <p>This is a separate, comparable problem. Its response is stored independently from your original assessment. It is not used to claim that this practice caused a change.</p>
+      {% if not page.activities_complete %}
+        <p class="reassessment-locked" role="status">
+          {% if page.content.category == "transfer-practice" %}Complete both practice activities and save your reflection before opening the independent reassessment.{% else %}Try each practice activity before opening the independent reassessment.{% endif %}
+        </p>
+      {% elif page.reassessment_result %}
+        {% if page.reassessment_result.correctness is true %}
+          <p class="reassessment-outcome" role="status">Your independent response met the key criteria.</p>
+        {% elif page.reassessment_result.correctness is false %}
+          <p class="reassessment-outcome" role="status">Some key criteria in this independent response may need another look.</p>
+        {% else %}
+          <p class="reassessment-outcome" role="status">Not enough evidence yet. The response was incomplete.</p>
+        {% endif %}
+        {% if page.comparison %}
+          <div class="evidence-comparison">
+            <h3>What the two stored responses show</h3>
+            <p><strong>Original assessment:</strong> {{ page.comparison.baseline }}</p>
+            <p><strong>Independent reassessment:</strong> {{ page.comparison.reassessment }}</p>
+            <p>These are observations from two tasks, not evidence that the intervention caused a change.</p>
+          </div>
+        {% endif %}
+        {% if page.reassessment_result.answered %}
+          <details class="reasoning-review">
+            <summary>Review the key idea after your attempt</summary>
+            <p><strong>Example answer:</strong> {{ reassessment_review.correct_answer }}</p>
+            <p>{{ reassessment_review.explanation }}</p>
+          </details>
+        {% endif %}
+      {% else %}
+        {% if page.incomplete_reassessment %}
+          <p class="reassessment-locked" role="status">That response was incomplete. You can finish it below; hints are not available for this check.</p>
+        {% endif %}
+        <form method="post" action="{{ session_url }}" class="reassessment-form">
+          {{ task_card(page.content.reassessment.task, page.reassessment_draft) }}
+          <button class="button button-primary button-large" type="submit" name="action" value="submit_reassessment" data-loading-label="Saving your reassessment...">Save independent reassessment</button>
+        </form>
+      {% endif %}
+    </section>
+
+    <p class="intervention-footer-note">SYNAPSE offers provisional educational observations. This practice is not a diagnosis, and a recorded difference between responses does not establish why it occurred.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "math-greenhouse-water",
+    "assessment_slug": "mathematics-proportional-reasoning",
+    "subject": "Mathematics",
+    "title": "A fresh proportional-reasoning challenge",
+    "description": "Use a ratio to scale an amount, then connect the result to a percentage.",
+    "task": {
+      "id": "math-greenhouse-water-task",
+      "type": "application",
+      "required_concepts": ["ratio", "percentage", "proportionality"],
+      "context": "greenhouse-nutrient-mix",
+      "prompt": "A greenhouse uses 18 litres of nutrient mix for every 30 square metres of growing beds. A new section covers 75 square metres. How many litres are needed? If the storage drum holds 100 litres, what percentage of the drum will this fill?",
+      "approaches": [
+        {
+          "id": "scale-by-area",
+          "text": "Scale the mix amount by the same factor as the growing-bed area."
+        },
+        {
+          "id": "add-area-difference",
+          "text": "Add the area difference directly to the mix amount."
+        }
+      ],
+      "answer_prompt": "Give the amount of mix and the percentage of the drum it fills.",
+      "answer_placeholder": "The greenhouse needs...",
+      "explanation_prompt": "Explain how the ratio and percentage fit together.",
+      "explanation_placeholder": "The area changes by..., so...",
+      "correct_answer": "The greenhouse needs 45 litres. That is 45% of the 100-litre drum.",
+      "explanation": "The growing area scales by a factor of 75/30 = 2.5, so 18 litres scales to 45 litres. Forty-five litres is 45% of a 100-litre drum.",
+      "scoring_criteria": {
+        "approach_id": "scale-by-area",
+        "answer_required_groups": [
+          ["45 litres", "45 liters", "45 l"],
+          ["45%", "45 percent"],
+          ["of 100", "of the 100", "of the drum", "of capacity"]
+        ],
+        "explanation_groups": [
+          ["75/30", "75 divided by 30", "factor of 2.5", "scale factor"],
+          ["18", "eighteen"],
+          ["45 litres", "45 liters", "45 l"],
+          ["percentage", "45%"]
+        ]
+      }
+    }
+  },
+  {
+    "id": "science-equipment-pod",
+    "assessment_slug": "science-force-mass-acceleration",
+    "subject": "Science",
+    "title": "A fresh motion challenge",
+    "description": "Use the relationship among net force, mass, and acceleration in a new physical setup.",
+    "task": {
+      "id": "science-equipment-pod-task",
+      "type": "application",
+      "required_concepts": ["force", "mass", "acceleration"],
+      "context": "robot-equipment-pod",
+      "prompt": "A maintenance robot pushes an equipment pod with a net force of 90 N. The pod has a mass of 15 kg. A 15 kg module is attached while the same net force continues. What is the pod's acceleration before and after the module is attached?",
+      "approaches": [
+        {
+          "id": "apply-newtons-second-law",
+          "text": "Use the same net force with each mass in F = ma."
+        },
+        {
+          "id": "add-mass-to-force",
+          "text": "Add the mass value to the net force to estimate acceleration."
+        }
+      ],
+      "answer_prompt": "State both accelerations with units.",
+      "answer_placeholder": "Before attachment..., after attachment...",
+      "explanation_prompt": "Explain how changing mass affects acceleration when net force stays the same.",
+      "explanation_placeholder": "Because the net force..., the mass...",
+      "correct_answer": "The acceleration is 6 m/s² before attachment and 3 m/s² after the mass becomes 30 kg.",
+      "explanation": "Using F = ma, the initial acceleration is 90/15 = 6 m/s². With the same 90 N force and 30 kg mass, acceleration is halved to 90/30 = 3 m/s².",
+      "scoring_criteria": {
+        "approach_id": "apply-newtons-second-law",
+        "answer_required_groups": [
+          ["6 m/s2", "6 meters per second squared"],
+          ["3 m/s2", "3 meters per second squared"]
+        ],
+        "explanation_groups": [
+          ["90 n", "same force", "net force"],
+          ["mass"],
+          ["acceleration"],
+          ["halved", "half", "decreases"],
+          ["15", "30"]
+        ]
+      }
+    }
+  },
+  {
+    "id": "reasoning-reminder-app",
+    "assessment_slug": "critical-reasoning-evidence-claims",
+    "subject": "Critical Reasoning",
+    "title": "A fresh evidence-and-claims challenge",
+    "description": "Evaluate what a before-and-after observation can—and cannot—support.",
+    "task": {
+      "id": "reasoning-reminder-app-task",
+      "type": "application",
+      "required_concepts": ["claim", "evidence", "inference"],
+      "context": "library-reminder-notices",
+      "prompt": "A library reports that overdue books fell by 20% after it began sending reminder notices. It compares this month with last month and has no comparison group. Does this evidence establish that the notices caused the decrease? Explain what can be concluded.",
+      "approaches": [
+        {
+          "id": "compare-evidence-scope",
+          "text": "Separate the observed change from the claim about what caused it."
+        },
+        {
+          "id": "accept-timing-as-cause",
+          "text": "Treat the event that happened most recently as the cause of the change."
+        }
+      ],
+      "answer_prompt": "State whether the evidence establishes the causal claim.",
+      "answer_placeholder": "The evidence does / does not establish...",
+      "explanation_prompt": "Explain how the evidence limits the scope of the conclusion.",
+      "explanation_placeholder": "The records show..., but...",
+      "correct_answer": "The records show a 20% decrease after the notices began, but the before-and-after comparison does not establish that the notices caused it.",
+      "explanation": "The records show a decrease before and after the notices began. Without a comparison group, other explanations remain possible, so the evidence does not establish that the notices caused the change.",
+      "scoring_criteria": {
+        "approach_id": "compare-evidence-scope",
+        "answer_required_groups": [
+          ["does not establish", "cannot establish", "does not prove"],
+          ["20%", "20 percent"],
+          ["caused", "cause"]
+        ],
+        "explanation_groups": [
+          ["before", "after"],
+          ["comparison group", "comparison"],
+          ["cause", "caused", "causation"],
+          ["other explanation", "other explanations", "other factor"]
+        ]
+      }
+    }
+  }
+]

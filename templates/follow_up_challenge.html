@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "assessment_macros.html" import task_card %}
+
+{% block title %}{{ challenge.title }} · SYNAPSE{% endblock %}
+
+{% block content %}
+<section class="assessment-intro">
+  <div class="container assessment-container">
+    <a class="assessment-back-link" href="{{ url_for('assessment_catalog') }}">← Choose another subject</a>
+    <p class="eyebrow">{{ challenge.subject }} · A different problem</p>
+    <h1>{{ challenge.title }}</h1>
+    <p class="assessment-lede">{{ challenge.description }}</p>
+    <p class="assessment-objective">This is a comparable problem with a new context. Its response is saved separately and does not replace your earlier assessment.</p>
+  </div>
+</section>
+
+<section class="assessment-body">
+  <div class="container assessment-container">
+    {% if error %}
+      <div class="form-error" role="alert" tabindex="-1" data-focus-on-load>{{ error }}</div>
+    {% endif %}
+    <form method="post" action="{{ url_for('follow_up_challenge', slug=challenge.assessment_slug) }}">
+      {{ task_card(challenge.task, submitted|default(none)) }}
+      <div class="assessment-submit">
+        <p>Your response is stored so you can review the task and the example reasoning. A single problem is not a diagnosis or an improvement score.</p>
+        <button class="button button-primary button-large" type="submit" data-loading-label="Saving your response...">Save and review my response <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% macro task_card(task, submitted=none) -%}
+<fieldset class="assessment-task">
+  <legend class="task-prompt">{{ task.prompt }}</legend>
+
+  {% if task.type == "short_text" %}
+    <label class="field-label" for="{{ task.id }}-text">Your response</label>
+    <textarea
+      class="response-input"
+      id="{{ task.id }}-text"
+      name="response__{{ task.id }}__text"
+      maxlength="1000"
+      rows="3"
+      aria-describedby="{{ task.id }}-help"
+      placeholder="{{ task.placeholder }}">{{ submitted.get("response__" ~ task.id ~ "__text", "") if submitted else "" }}</textarea>
+    <p class="field-help" id="{{ task.id }}-help">{{ task.help }}</p>
+
+  {% elif task.type == "matching" %}
+    <div class="matching-list">
+      {% for prompt in task.prompts %}
+        {% set field_name = "response__" ~ task.id ~ "__" ~ prompt.id %}
+        <div class="matching-row">
+          <label class="field-label" for="{{ task.id }}-{{ prompt.id }}">{{ prompt.label }}</label>
+          <select
+            class="response-input"
+            id="{{ task.id }}-{{ prompt.id }}"
+            name="{{ field_name }}">
+            <option value="">Choose a relationship...</option>
+            {% for choice in task.choices %}
+              <option value="{{ choice.id }}" {% if submitted and submitted.get(field_name) == choice.id %}selected{% endif %}>{{ choice.text }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endfor %}
+    </div>
+
+  {% elif task.type == "concept_select" %}
+    <fieldset class="option-group">
+      <legend class="field-help">{{ task.help }}</legend>
+      {% set field_name = "response__" ~ task.id ~ "__concepts" %}
+      {% for option in task.options %}
+        <label class="choice-option" for="{{ task.id }}-{{ option.id }}">
+          <input
+            id="{{ task.id }}-{{ option.id }}"
+            type="checkbox"
+            name="{{ field_name }}"
+            value="{{ option.id }}"
+            {% if submitted and option.id in submitted.getlist(field_name) %}checked{% endif %}>
+          <span>{{ option.text }}</span>
+        </label>
+      {% endfor %}
+    </fieldset>
+
+  {% elif task.type == "application" %}
+    <fieldset class="option-group approach-group">
+      <legend class="field-label">Choose an approach</legend>
+      {% set field_name = "response__" ~ task.id ~ "__approach" %}
+      {% for approach in task.approaches %}
+        <label class="choice-option" for="{{ task.id }}-{{ approach.id }}">
+          <input
+            id="{{ task.id }}-{{ approach.id }}"
+            type="radio"
+            name="{{ field_name }}"
+            value="{{ approach.id }}"
+            {% if submitted and submitted.get(field_name) == approach.id %}checked{% endif %}>
+          <span>{{ approach.text }}</span>
+        </label>
+      {% endfor %}
+    </fieldset>
+    {% set answer_name = "response__" ~ task.id ~ "__answer" %}
+    <label class="field-label" for="{{ task.id }}-answer">{{ task.answer_prompt }}</label>
+    <textarea
+      class="response-input"
+      id="{{ task.id }}-answer"
+      name="{{ answer_name }}"
+      maxlength="1000"
+      rows="2"
+      placeholder="{{ task.answer_placeholder }}">{{ submitted.get(answer_name, "") if submitted else "" }}</textarea>
+    {% set explanation_name = "response__" ~ task.id ~ "__explanation" %}
+    <label class="field-label field-label-spaced" for="{{ task.id }}-explanation">{{ task.explanation_prompt }}</label>
+    <textarea
+      class="response-input"
+      id="{{ task.id }}-explanation"
+      name="{{ explanation_name }}"
+      maxlength="1000"
+      rows="3"
+      placeholder="{{ task.explanation_placeholder }}">{{ submitted.get(explanation_name, "") if submitted else "" }}</textarea>
+  {% endif %}
+</fieldset>
+{%- endmacro %}

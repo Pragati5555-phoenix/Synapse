@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Explore the SYNAPSE prototype{% endblock %}
+
+{% block content %}
+<section class="simple-hero explore-hero">
+  <div class="container narrow">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Explore the prototype</p>
+    <h1>A clearer picture starts with a better question.</h1>
+    <p class="hero-description">
+      Choose a curated assessment in mathematics, science, or critical reasoning.
+      Each one explores individual concepts, relationships, integrated problem-solving,
+      and transfer to a different situation. Observations are provisional.
+    </p>
+    <a class="button button-primary" href="{{ url_for('assessment_catalog') }}">Explore the subjects <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="simple-content">
+  <div class="container narrow">
+    <div class="explore-callout">
+      <span class="explore-callout-icon" aria-hidden="true">↗</span>
+      <div>
+        <span class="mini-label">WHAT THE ASSESSMENT EXPLORES</span>
+        <h2>One learning journey, four kinds of evidence.</h2>
+        <p>Each subject sequence moves from individual concepts to relationships, integrated problems, and an unfamiliar context. The curated questions and scoring criteria are stored separately from the application code.</p>
+      </div>
+    </div>
+    <p class="prototype-note">The automatic checks use explicit choices and key-idea cues. They do not evaluate nuanced reasoning or make a diagnosis.</p>
+    <a class="text-link" href="{{ url_for('index') }}#how-it-works">See the four-phase approach <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,794 @@
+[
+  {
+    "slug": "mathematics-proportional-reasoning",
+    "title": "Proportions in the Wild",
+    "subject": "Mathematics",
+    "topic": "Ratios, percentages, and proportional reasoning",
+    "description": "Explore how ratios, percentages, and proportional relationships work together in familiar problems and new settings.",
+    "learning_objective": "Apply proportional reasoning to unfamiliar practical situations.",
+    "estimated_minutes": 12,
+    "concepts": [
+      {"id": "ratio", "name": "Ratio", "description": "A comparison of two quantities."},
+      {"id": "percentage", "name": "Percentage", "description": "A proportion expressed out of one hundred."},
+      {"id": "proportionality", "name": "Proportional relationship", "description": "A relationship in which paired quantities change by the same factor."}
+    ],
+    "relationships": [
+      {
+        "id": "ratio-to-fraction",
+        "label": "Part to percentage",
+        "description": "A ratio can describe a part of a total, which can be expressed as a fraction or percentage.",
+        "concept_ids": ["ratio", "percentage"],
+        "assessment_task_ids": ["math-match-relationships", "math-explain-percent-ratio"]
+      },
+      {
+        "id": "scale-factor",
+        "label": "Shared scale factor",
+        "description": "In a proportional relationship, multiplying one quantity by a factor multiplies its paired quantity by the same factor.",
+        "concept_ids": ["ratio", "proportionality"],
+        "assessment_task_ids": ["math-match-relationships", "math-select-valid-scaling"]
+      }
+    ],
+    "scoring_guide": [
+      "Concept responses are checked against the key ideas listed in each task's rubric.",
+      "Matching and concept-selection tasks require the exact relationship or set of relationships.",
+      "Integrated and transfer tasks require a suitable approach, an accepted answer, and the stated reasoning ideas.",
+      "Written responses use a small, visible keyword rubric. Automated checks cannot judge nuance; review your full answer before drawing conclusions."
+    ],
+    "diagnostic_guide": [
+      "Possible patterns require multiple tasks and completed evidence in the relevant phases.",
+      "A possible foundational-knowledge pattern requires all three concept tasks answered, with no more than one meeting its criteria.",
+      "Connection, integration, and transfer patterns are checked independently and are provisional observations, not diagnoses.",
+      "Any unanswered task displays \"Not enough evidence yet.\" for the overall assessment."
+    ],
+    "phases": [
+      {
+        "id": "concept",
+        "number": "01",
+        "title": "Concept check",
+        "subtitle": "Start with the individual ideas. A short explanation in your own words is enough.",
+        "tasks": [
+          {
+            "id": "math-ratio-concept",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["ratio"],
+            "prompt": "What does a ratio compare? Explain what 2:3 tells you.",
+            "placeholder": "A ratio compares...",
+            "help": "Describe the two quantities and what the numbers communicate.",
+            "correct_answer": "A ratio compares quantities; 2:3 means two parts for every three parts.",
+            "explanation": "A ratio compares quantities in a stated order. The numbers 2:3 describe two parts of one quantity for every three parts of the other.",
+            "scoring_criteria": {"required_groups": [["compares", "comparison"], ["quantities", "amounts"], ["two", "2"], ["three", "3"]]}
+          },
+          {
+            "id": "math-percentage-concept",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["percentage"],
+            "prompt": "What does 35% mean when describing a part of a whole?",
+            "placeholder": "35% means...",
+            "help": "Think of the meaning of the word percent.",
+            "correct_answer": "35% means 35 out of every 100, or 35 per 100.",
+            "explanation": "Percent means per hundred. So 35% represents 35 for every 100 equal parts of the whole.",
+            "scoring_criteria": {"required_groups": [["35", "thirty five"], ["out of 100", "per 100", "per hundred"]]}
+          },
+          {
+            "id": "math-proportionality-concept",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["proportionality"],
+            "prompt": "In a direct proportional relationship, what stays constant as both quantities change?",
+            "placeholder": "The relationship stays proportional when...",
+            "help": "Consider the ratio or unit rate between paired quantities.",
+            "correct_answer": "The ratio or unit rate between the paired quantities stays constant.",
+            "explanation": "A direct proportional relationship has a constant ratio (or unit rate); scaling one quantity scales the other by the same factor.",
+            "scoring_criteria": {"required_groups": [["constant", "same"], ["ratio", "unit rate", "quotient"]]}
+          }
+        ]
+      },
+      {
+        "id": "connection",
+        "number": "02",
+        "title": "Connection check",
+        "subtitle": "Look for how the ideas relate, rather than treating each as a separate rule.",
+        "tasks": [
+          {
+            "id": "math-match-relationships",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "connection",
+            "type": "matching",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "prompt": "Match each relationship to the principle it describes.",
+            "prompts": [
+              {"id": "ratio-to-fraction", "label": "A ratio compared with a total"},
+              {"id": "scale-factor", "label": "Paired quantities in a proportional relationship"}
+            ],
+            "choices": [
+              {"id": "part-to-whole-percent", "text": "Treat the compared part as a fraction of the total, then express it per 100"},
+              {"id": "scale-pairs-together", "text": "Multiply paired quantities by the same factor to preserve their ratio"}
+            ],
+            "relationship_evidence": {"ratio-to-fraction": "ratio-to-fraction", "scale-factor": "scale-factor"},
+            "correct_answer": {"ratio-to-fraction": "part-to-whole-percent", "scale-factor": "scale-pairs-together"},
+            "explanation": "A part-to-whole ratio can be expressed as a fraction and then a percentage. Scaling both paired quantities by the same factor preserves their ratio.",
+            "scoring_criteria": {"matches": {"ratio-to-fraction": "part-to-whole-percent", "scale-factor": "scale-pairs-together"}}
+          },
+          {
+            "id": "math-select-valid-scaling",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "connection",
+            "type": "concept_select",
+            "required_concepts": ["ratio", "proportionality"],
+            "prompt": "A drink uses 2 scoops of mix for every 5 cups of water. If the batch is doubled, which statements remain true?",
+            "relationship_evidence": {"scale-factor": "selected_relationships"},
+            "help": "Select every statement that follows from the same ratio.",
+            "options": [
+              {"id": "same-ratio", "text": "The mix-to-water ratio remains 2:5."},
+              {"id": "scale-together", "text": "Both quantities are multiplied by the same factor."},
+              {"id": "add-two-water", "text": "Only the water amount must increase; the mix can stay unchanged."},
+              {"id": "ratio-doubles", "text": "The ratio becomes 4:10, which is equivalent to 2:5."}
+            ],
+            "correct_answer": ["same-ratio", "scale-together", "ratio-doubles"],
+            "explanation": "Doubling a proportional batch multiplies both amounts by two. The ratio is then 4:10, which is equivalent to 2:5.",
+            "scoring_criteria": {"expected_ids": ["same-ratio", "scale-together", "ratio-doubles"]}
+          },
+          {
+            "id": "math-explain-percent-ratio",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "connection",
+            "type": "short_text",
+            "required_concepts": ["ratio", "percentage"],
+            "relationship_evidence": {"ratio-to-fraction": "key_ideas"},
+            "prompt": "A mix contains 4 parts concentrate and 6 parts water. What percentage of the total is concentrate? Explain how the ratio gives you that percentage.",
+            "placeholder": "The concentrate is... because...",
+            "help": "Compare the concentrate amount with the whole mix, then express that fraction out of 100.",
+            "correct_answer": "The percentage of concentrate is 40% of the 10-part total because 4/10 equals 40%.",
+            "explanation": "The total is 10 parts. The concentrate is 4 of those 10 parts, so 4/10 = 0.4 = 40%.",
+            "scoring_criteria": {"required_groups": [["40%", "40 percent", "40 per cent"], ["total", "whole"], ["4/10", "four tenths", "4 out of 10"], ["percentage", "proportion", "share"]]}
+          }
+        ]
+      },
+      {
+        "id": "integration",
+        "number": "03",
+        "title": "Integration challenge",
+        "subtitle": "Choose a strategy, work out the result, and explain how the concepts fit together.",
+        "tasks": [
+          {
+            "id": "math-catering-blend",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "integration",
+            "type": "application",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "context": "catering-drink-batch",
+            "prompt": "A catering team mixes 3 parts fruit concentrate with 5 parts water. They need 64 cups of finished drink. How many cups are concentrate, and what percentage of the drink is concentrate?",
+            "approaches": [
+              {"id": "convert-to-total-parts", "text": "Use the total ratio parts to find the concentrate share, then express it as a percentage."},
+              {"id": "multiply-each-by-total", "text": "Multiply each ratio number by the full 64-cup amount."},
+              {"id": "subtract-parts", "text": "Subtract the two ratio numbers and use that difference as the concentrate amount."}
+            ],
+            "answer_prompt": "Give the concentrate amount and its percentage of the finished drink.",
+            "answer_placeholder": "For example: ... cups, ...%",
+            "explanation_prompt": "Show how the ratio and total helped you find the answer.",
+            "explanation_placeholder": "There are ... total parts, so...",
+            "correct_answer": "24 cups of concentrate; 37.5% of the finished drink.",
+            "explanation": "The ratio has 8 total parts. The concentrate is 3/8 of 64 cups, or 24 cups. Its share is 24/64 = 37.5%.",
+            "scoring_criteria": {"approach_id": "convert-to-total-parts", "answer_required_groups": [["24 cups", "24 cup"], ["37.5%", "37.5 percent", "37.5 per cent"]], "explanation_groups": [["3", "three"], ["5", "five"], ["8", "eight"], ["24"], ["37.5"]]}
+          },
+          {
+            "id": "math-paint-coverage",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "integration",
+            "type": "application",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "context": "paint-order",
+            "prompt": "A paint shop blends 2 parts blue concentrate with 3 parts white base. An order needs 25 litres of the finished blend. How many litres of blue concentrate are needed, and what percentage of the blend is blue?",
+            "approaches": [
+              {"id": "scale-five-parts", "text": "Find the blue share of the five total parts, then apply it to 25 litres."},
+              {"id": "use-two-litres", "text": "Use 2 litres of blue because the ratio starts with 2."},
+              {"id": "subtract-ratio-parts", "text": "Subtract the ratio parts and use the difference as the blue amount."}
+            ],
+            "answer_prompt": "Give the blue concentrate amount and its percentage of the blend.",
+            "answer_placeholder": "... litres, ...%",
+            "explanation_prompt": "Explain how the ratio, total volume, and percentage connect.",
+            "explanation_placeholder": "The ratio has ... total parts...",
+            "correct_answer": "10 litres of blue concentrate, which is 40% of the 25-litre blend.",
+            "explanation": "The 2 blue parts and 3 white parts make 5 total parts. Blue is 2/5 of 25 litres, or 10 litres; 2/5 is 40%.",
+            "scoring_criteria": {"approach_id": "scale-five-parts", "answer_required_groups": [["10 litres", "10 litre", "10 l"], ["40%", "40 percent", "40 per cent"]], "explanation_groups": [["2", "two"], ["3", "three"], ["5", "five"], ["25"], ["40"]]}
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "number": "04",
+        "title": "Transfer challenge",
+        "subtitle": "The setting has changed. Look for the relationship that still applies.",
+        "tasks": [
+          {
+            "id": "math-map-reproduction",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "transfer",
+            "type": "application",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "context": "map-scale-and-printing",
+            "transfer_rationale": "This moves the ratio and scale-factor reasoning from mixtures to cartography and print enlargement, where the quantities are distances rather than ingredients.",
+            "prompt": "A trail is 6 km long. On a map, 1 cm represents 0.5 km. The map is printed at 150% of its original size. How long is the trail on the original map and on the enlarged print?",
+            "approaches": [
+              {"id": "scale-then-enlarge", "text": "Use the map scale to find the original length, then apply the print percentage."},
+              {"id": "add-percent", "text": "Add 150% of the real trail length to 6 km."},
+              {"id": "use-map-number-only", "text": "Use 1 cm as the map length because it is the scale value."}
+            ],
+            "answer_prompt": "Give both map lengths.",
+            "answer_placeholder": "... cm originally; ... cm enlarged",
+            "explanation_prompt": "Explain how the map ratio and print percentage affect the lengths.",
+            "explanation_placeholder": "The original scale gives...; printing at 150%...",
+            "correct_answer": "12 cm on the original map and 18 cm on the enlarged print.",
+            "explanation": "At 0.5 km per centimetre, 6 km corresponds to 12 cm. Printing at 150% multiplies that drawing length by 1.5, giving 18 cm.",
+            "scoring_criteria": {"approach_id": "scale-then-enlarge", "answer_required_groups": [["12 cm", "12 centimet"], ["18 cm", "18 centimet"]], "explanation_groups": [["0.5", "half"], ["12"], ["150%", "150 percent", "1.5"], ["18"]]}
+          },
+          {
+            "id": "math-image-resize",
+            "subject": "Mathematics",
+            "topic": "Ratios, percentages, and proportional reasoning",
+            "phase": "transfer",
+            "type": "application",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "context": "digital-image-resizing",
+            "transfer_rationale": "This applies the same constant-ratio scaling idea to pixels and image dimensions, rather than to recipe or paint quantities.",
+            "prompt": "A digital illustration is 320 pixels wide and 180 pixels tall. It is resized to 75% while keeping its proportions. What are the new dimensions, and does its width-to-height ratio change?",
+            "approaches": [
+              {"id": "scale-both-dimensions", "text": "Multiply both dimensions by 0.75 and compare their ratio."},
+              {"id": "subtract-75", "text": "Subtract 75 pixels from each dimension."},
+              {"id": "scale-width-only", "text": "Resize only the width and leave the height unchanged."}
+            ],
+            "answer_prompt": "Give the new width and height and state whether the ratio changes.",
+            "answer_placeholder": "... pixels by ... pixels; the ratio...",
+            "explanation_prompt": "Explain how the percentage and proportional relationship determine the dimensions.",
+            "explanation_placeholder": "Both dimensions are multiplied by...",
+            "correct_answer": "240 by 135 pixels; the width-to-height ratio remains 16:9.",
+            "explanation": "Seventy-five percent is a scale factor of 0.75. Applying it to both dimensions gives 240 by 135 pixels, preserving the 16:9 ratio.",
+            "scoring_criteria": {"approach_id": "scale-both-dimensions", "answer_required_groups": [["240"], ["135"], ["same", "remains", "unchanged", "preserved"]], "explanation_groups": [["75%", "75 percent", "0.75"], ["both", "each"], ["same factor", "same scale", "0.75"], ["ratio", "proportion"]]}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "science-force-mass-acceleration",
+    "title": "Motion: Force, Mass & Acceleration",
+    "subject": "Science",
+    "topic": "Force, mass, and acceleration",
+    "description": "Connect the forces acting on an object to its mass and changes in motion, then carry that reasoning into unfamiliar settings.",
+    "learning_objective": "Connect fundamental physical quantities to predict motion.",
+    "estimated_minutes": 12,
+    "concepts": [
+      {"id": "force", "name": "Net force", "description": "The combined, direction-aware effect of forces on an object."},
+      {"id": "mass", "name": "Mass", "description": "A measure of an object's inertia, or resistance to acceleration."},
+      {"id": "acceleration", "name": "Acceleration", "description": "The rate of change of velocity, including a change in speed or direction."}
+    ],
+    "relationships": [
+      {
+        "id": "force-acceleration",
+        "label": "Net force and acceleration",
+        "description": "At a fixed mass, acceleration changes in proportion to the net force (F = ma).",
+        "concept_ids": ["force", "acceleration"],
+        "assessment_task_ids": ["science-match-motion-ideas", "science-select-motion-links"]
+      },
+      {
+        "id": "mass-acceleration",
+        "label": "Mass and acceleration",
+        "description": "For the same net force, a greater mass has a smaller acceleration.",
+        "concept_ids": ["mass", "acceleration"],
+        "assessment_task_ids": ["science-match-motion-ideas", "science-explain-mass-force-link"]
+      }
+    ],
+    "scoring_guide": [
+      "Concept responses are checked against the key ideas listed in each task's rubric.",
+      "Matching and concept-selection tasks require the exact relationship or set of relationships.",
+      "Integrated and transfer tasks require a suitable approach, an accepted answer, and the stated reasoning ideas.",
+      "Written responses use a small, visible keyword rubric. Automated checks cannot judge nuance; review your full answer before drawing conclusions."
+    ],
+    "diagnostic_guide": [
+      "Possible patterns require multiple tasks and completed evidence in the relevant phases.",
+      "A possible foundational-knowledge pattern requires all three concept tasks answered, with no more than one meeting its criteria.",
+      "Connection, integration, and transfer patterns are checked independently and are provisional observations, not diagnoses.",
+      "Any unanswered task displays \"Not enough evidence yet.\" for the overall assessment."
+    ],
+    "phases": [
+      {
+        "id": "concept",
+        "number": "01",
+        "title": "Concept check",
+        "subtitle": "Begin with each physical quantity on its own.",
+        "tasks": [
+          {
+            "id": "science-force-concept",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["force"],
+            "prompt": "How is net force determined from the forces acting on an object?",
+            "placeholder": "Net force describes...",
+            "help": "Think about all the pushes and pulls acting together.",
+            "correct_answer": "Net force is the vector sum of the forces acting on an object.",
+            "explanation": "Net force combines all forces, accounting for their directions. It is the resulting force that relates to the object's acceleration.",
+            "scoring_criteria": {"required_groups": [["all", "combined", "sum", "resultant"], ["force", "push", "pull"], ["acting", "acts", "object"]]}
+          },
+          {
+            "id": "science-mass-concept",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["mass"],
+            "prompt": "In the relationship between net force and motion, what does an object's mass tell you?",
+            "placeholder": "Mass tells us...",
+            "help": "Think about how difficult it is to change the object's motion.",
+            "correct_answer": "Mass measures inertia, or resistance to a change in motion.",
+            "explanation": "Mass is a measure of inertia: for the same net force, a more massive object accelerates less.",
+            "scoring_criteria": {"required_groups": [["inertia", "resistance"], ["change", "acceleration", "motion"]]}
+          },
+          {
+            "id": "science-acceleration-concept",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["acceleration"],
+            "prompt": "What change in an object's motion is described by acceleration?",
+            "placeholder": "Acceleration describes...",
+            "help": "Include what happens to velocity over time.",
+            "correct_answer": "Acceleration is the rate at which velocity changes over time.",
+            "explanation": "Acceleration describes a change in velocity over time; velocity can change in speed, direction, or both.",
+            "scoring_criteria": {"required_groups": [["velocity", "speed"], ["change", "changes", "increases", "decreases"], ["time", "rate"]]}
+          }
+        ]
+      },
+      {
+        "id": "connection",
+        "number": "02",
+        "title": "Connection check",
+        "subtitle": "Connect the quantities and identify how one can affect another.",
+        "tasks": [
+          {
+            "id": "science-match-motion-ideas",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "connection",
+            "type": "matching",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "prompt": "Match each relationship to the motion principle it describes.",
+            "prompts": [
+              {"id": "force-acceleration", "label": "At a fixed mass"},
+              {"id": "mass-acceleration", "label": "At a fixed net force"}
+            ],
+            "choices": [
+              {"id": "force-scales-acceleration", "text": "A larger net force produces a proportionally larger acceleration"},
+              {"id": "mass-reduces-acceleration", "text": "A larger mass produces a smaller acceleration"}
+            ],
+            "relationship_evidence": {"force-acceleration": "force-acceleration", "mass-acceleration": "mass-acceleration"},
+            "correct_answer": {"force-acceleration": "force-scales-acceleration", "mass-acceleration": "mass-reduces-acceleration"},
+            "explanation": "With mass fixed, acceleration scales with net force. With net force fixed, acceleration decreases as mass increases.",
+            "scoring_criteria": {"matches": {"force-acceleration": "force-scales-acceleration", "mass-acceleration": "mass-reduces-acceleration"}}
+          },
+          {
+            "id": "science-select-motion-links",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "connection",
+            "type": "concept_select",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "prompt": "For an object with fixed mass, what happens to its acceleration if the net force doubles?",
+            "relationship_evidence": {"force-acceleration": "selected_relationships"},
+            "help": "Select the one statement that follows from F = ma.",
+            "options": [
+              {"id": "double-acceleration", "text": "Acceleration doubles."},
+              {"id": "halve-acceleration", "text": "Acceleration is cut in half."},
+              {"id": "unchanged-acceleration", "text": "Acceleration stays the same."}
+            ],
+            "correct_answer": ["double-acceleration"],
+            "explanation": "At fixed mass, F = ma means acceleration changes in direct proportion to net force. Doubling the net force doubles the acceleration.",
+            "scoring_criteria": {"expected_ids": ["double-acceleration"]}
+          },
+          {
+            "id": "science-explain-mass-force-link",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "connection",
+            "type": "short_text",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "relationship_evidence": {"mass-acceleration": "key_ideas"},
+            "prompt": "If the same net force acts on two objects and one has twice the mass, how do their accelerations compare, and why?",
+            "placeholder": "The heavier object accelerates... because...",
+            "help": "Use the relationship among net force, mass, and acceleration.",
+            "correct_answer": "The object with twice the mass has half the acceleration because the same net force acts on a larger mass.",
+            "explanation": "From F = ma, acceleration equals net force divided by mass. Doubling mass while keeping net force fixed halves acceleration.",
+            "scoring_criteria": {"required_groups": [["half", "halves", "one half"], ["mass", "heavier"], ["same", "constant"], ["force"], ["acceleration", "accelerations"]]}
+          }
+        ]
+      },
+      {
+        "id": "integration",
+        "number": "03",
+        "title": "Integration challenge",
+        "subtitle": "Use force, mass, and acceleration together to explain a situation.",
+        "tasks": [
+          {
+            "id": "science-loaded-cart",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "integration",
+            "type": "application",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "context": "low-friction-cart",
+            "prompt": "A cart on a low-friction track experiences a net force of 12 N and has a mass of 3 kg. What is its acceleration? If its mass doubles while the net force stays the same, what is its new acceleration?",
+            "approaches": [
+              {"id": "apply-newtons-second-law", "text": "Use acceleration = net force divided by mass for both cases."},
+              {"id": "multiply-force-and-mass", "text": "Multiply force by mass in both cases."},
+              {"id": "keep-acceleration-fixed", "text": "Keep acceleration the same because the force did not change."}
+            ],
+            "answer_prompt": "Give the initial and new accelerations.",
+            "answer_placeholder": "... m/s^2 initially; ... m/s^2 after the mass doubles",
+            "explanation_prompt": "Explain how force and mass determine each acceleration.",
+            "explanation_placeholder": "Using a = F/m...",
+            "correct_answer": "The initial acceleration is 4 m/s^2; after the mass doubles to 6 kg, it is 2 m/s^2.",
+            "explanation": "Using a = F/m, 12 N divided by the original 3 kg mass is 4 m/s^2. When mass doubles to 6 kg with the same net force, acceleration is 12/6 = 2 m/s^2.",
+            "scoring_criteria": {"approach_id": "apply-newtons-second-law",             "answer_required_groups": [["4 m/s^2", "4 meters per second squared"], ["2 m/s^2", "2 meters per second squared"]], "explanation_groups": [["12"], ["3"], ["4"], ["6"], ["2"], ["same", "constant"], ["mass"]]}
+          },
+          {
+            "id": "science-delivery-van",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "integration",
+            "type": "application",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "context": "electric-bicycle",
+            "prompt": "A rider and electric bicycle have a combined mass of 80 kg and accelerate at 0.75 m/s^2 on level ground. What net force acts on them? What net force would be needed to accelerate at 1.5 m/s^2 with the same combined mass?",
+            "approaches": [
+              {"id": "multiply-mass-by-acceleration", "text": "Use F = ma for the original and target accelerations."},
+              {"id": "divide-mass-by-acceleration", "text": "Divide mass by acceleration for both forces."},
+              {"id": "use-acceleration-only", "text": "Use the acceleration values as the forces."}
+            ],
+            "answer_prompt": "Give the original and required net forces.",
+            "answer_placeholder": "... N initially; ... N for 6 m/s^2",
+            "explanation_prompt": "Explain how mass and acceleration combine to determine force.",
+            "explanation_placeholder": "Force equals mass multiplied by...",
+            "correct_answer": "The original net force is 60 N; 120 N is needed for 1.5 m/s^2.",
+            "explanation": "Newton's second law gives F = ma. The original force is 80 kg times 0.75 m/s^2 = 60 N; at the same mass and an acceleration of 1.5 m/s^2 it is 120 N.",
+            "scoring_criteria": {"approach_id": "multiply-mass-by-acceleration", "answer_required_groups": [["60 n", "60 newton"], ["120 n", "120 newton"]], "explanation_groups": [["80"], ["0.75"], ["60"], ["1.5"], ["120"], ["mass"], ["acceleration"]]}
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "number": "04",
+        "title": "Transfer challenge",
+        "subtitle": "The setting is new. Use the same physical relationships to predict what changes.",
+        "tasks": [
+          {
+            "id": "science-spacecraft-payload",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "transfer",
+            "type": "application",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "context": "deep-space-probe",
+            "transfer_rationale": "This applies the force-mass relationship to a spacecraft shedding payload in deep space, rather than a cart or test vehicle on a track.",
+            "prompt": "Far from strong gravity, a probe has a mass of 6 kg and experiences a constant net thrust of 18 N. It releases a 2 kg instrument package without changing the thrust. What is its acceleration before and after release?",
+            "approaches": [
+              {"id": "recalculate-after-mass-change", "text": "Find acceleration from net force and total mass before and after the release."},
+              {"id": "subtract-package-from-force", "text": "Subtract the released package mass from the thrust."},
+              {"id": "keep-acceleration-fixed", "text": "Keep acceleration unchanged because thrust is constant."}
+            ],
+            "answer_prompt": "Give the acceleration before and after release.",
+            "answer_placeholder": "... m/s^2 before; ... m/s^2 after",
+            "explanation_prompt": "Explain how releasing the package affects mass and acceleration.",
+            "explanation_placeholder": "The net force stays... while mass...",
+            "correct_answer": "The acceleration is 3 m/s^2 before release and 4.5 m/s^2 after its mass becomes 4 kg.",
+            "explanation": "The net force remains constant at 18 N. Before release, 18 N / 6 kg = 3 m/s^2; after releasing 2 kg, the mass is 4 kg and 18 N / 4 kg = 4.5 m/s^2.",
+            "scoring_criteria": {"approach_id": "recalculate-after-mass-change",             "answer_required_groups": [["3 m/s^2", "3 meters per second squared"], ["4.5 m/s^2", "4.5 meters per second squared"]], "explanation_groups": [["18"], ["6"], ["3"], ["2"], ["4"], ["4.5"], ["same", "constant"], ["mass"]]}
+          },
+          {
+            "id": "science-elevator-braking",
+            "subject": "Science",
+            "topic": "Force, mass, and acceleration",
+            "phase": "transfer",
+            "type": "application",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "context": "service-elevator-braking",
+            "transfer_rationale": "This transfers the net-force and mass relationship to a braking elevator, where the direction of acceleration must also be interpreted.",
+            "prompt": "A service elevator and its cargo have a total mass of 1,200 kg. During a braking test, the net force is 2,400 N downward. If 400 kg of cargo is removed and the same downward net force is maintained, what is the downward acceleration before and after?",
+            "approaches": [
+              {"id": "compare-net-force-over-mass", "text": "Divide the downward net force by the total mass in each case."},
+              {"id": "use-weight-as-net-force", "text": "Treat the elevator's weight as the net force in both cases."},
+              {"id": "ignore-mass-change", "text": "Keep the acceleration unchanged because the force is the same."}
+            ],
+            "answer_prompt": "Give the downward acceleration before and after cargo is removed.",
+            "answer_placeholder": "... m/s^2 downward before; ... m/s^2 downward after",
+            "explanation_prompt": "Explain how the unchanged net force and reduced mass affect acceleration.",
+            "explanation_placeholder": "With the same net force, reducing mass...",
+            "correct_answer": "The acceleration is 2 m/s^2 downward before and 3 m/s^2 downward after the mass becomes 800 kg.",
+            "explanation": "Before removal, 2,400 N / 1,200 kg = 2 m/s^2 downward. The new mass is 800 kg, so the same net force gives 3 m/s^2 downward.",
+            "scoring_criteria": {"approach_id": "compare-net-force-over-mass",             "answer_required_groups": [["2 m/s^2", "2 meters per second squared"], ["3 m/s^2", "3 meters per second squared"], ["downward"]], "explanation_groups": [["2400", "2 400"], ["1200", "1 200"], ["2"], ["400"], ["800"], ["3"], ["same", "constant"], ["mass"]]}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "critical-reasoning-evidence-claims",
+    "title": "Claims, Evidence & What Follows",
+    "subject": "Critical Reasoning",
+    "topic": "Evidence, claims, and conclusions",
+    "description": "Practice separating claims from evidence and judging whether an inference goes as far as its support allows.",
+    "learning_objective": "Combine evidence and logical reasoning to evaluate a claim.",
+    "estimated_minutes": 12,
+    "concepts": [
+      {"id": "claim", "name": "Claim", "description": "A statement that can be evaluated using reasons or evidence."},
+      {"id": "evidence", "name": "Evidence", "description": "Observations, data, or records used to assess a claim."},
+      {"id": "inference", "name": "Inference", "description": "A reasoned conclusion drawn from evidence and assumptions."}
+    ],
+    "relationships": [
+      {
+        "id": "evidence-support",
+        "label": "Evidence and claim",
+        "description": "Evidence may support, weaken, or leave a claim unresolved.",
+        "concept_ids": ["evidence", "claim"],
+        "assessment_task_ids": ["reason-match-argument-ideas", "reason-select-supported-steps"]
+      },
+      {
+        "id": "inference-scope",
+        "label": "Inference and evidence",
+        "description": "A sound inference should not claim more than its evidence and method support.",
+        "concept_ids": ["inference", "evidence"],
+        "assessment_task_ids": ["reason-match-argument-ideas", "reason-explain-evidence-scope"]
+      }
+    ],
+    "scoring_guide": [
+      "Concept responses are checked against the key ideas listed in each task's rubric.",
+      "Matching and concept-selection tasks require the exact relationship or set of relationships.",
+      "Integrated and transfer tasks require a suitable approach, an accepted answer, and the stated reasoning ideas.",
+      "Written responses use a small, visible keyword rubric. Automated checks cannot judge nuance; review your full answer before drawing conclusions."
+    ],
+    "diagnostic_guide": [
+      "Possible patterns require multiple tasks and completed evidence in the relevant phases.",
+      "A possible foundational-knowledge pattern requires all three concept tasks answered, with no more than one meeting its criteria.",
+      "Connection, integration, and transfer patterns are checked independently and are provisional observations, not diagnoses.",
+      "Any unanswered task displays \"Not enough evidence yet.\" for the overall assessment."
+    ],
+    "phases": [
+      {
+        "id": "concept",
+        "number": "01",
+        "title": "Concept check",
+        "subtitle": "Start with the building blocks of an argument.",
+        "tasks": [
+          {
+            "id": "reason-claim-concept",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["claim"],
+            "prompt": "What is a claim in an argument?",
+            "placeholder": "A claim is...",
+            "help": "Describe the kind of statement that reasons or evidence can address.",
+            "correct_answer": "A claim is a statement or assertion that can be evaluated or supported with reasons or evidence.",
+            "explanation": "A claim is a statement or assertion whose support can be examined; it is not itself the evidence.",
+            "scoring_criteria": {"required_groups": [["statement", "assertion"], ["support", "supported", "evaluate", "evaluated", "assess"], ["evidence", "reason"]]}
+          },
+          {
+            "id": "reason-evidence-concept",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["evidence"],
+            "prompt": "What makes information evidence when evaluating a claim?",
+            "placeholder": "Evidence is information such as...",
+            "help": "Think about observations or data and the role they play.",
+            "correct_answer": "Evidence is relevant observations, data, or records used to assess a claim.",
+            "explanation": "Evidence consists of relevant observations, data, or records that can support, weaken, or leave a claim unresolved.",
+            "scoring_criteria": {"required_groups": [["observation", "data", "record", "result", "fact"], ["support", "assess", "evaluate", "test"], ["claim"]]}
+          },
+          {
+            "id": "reason-inference-concept",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "concept",
+            "type": "short_text",
+            "required_concepts": ["inference"],
+            "prompt": "What is an inference, and what should it be based on?",
+            "placeholder": "An inference is a conclusion...",
+            "help": "Connect a reasoned conclusion to the information available.",
+            "correct_answer": "An inference is a reasoned conclusion drawn from evidence and any assumptions.",
+            "explanation": "An inference is a conclusion reached by reasoning from evidence; its strength depends on the evidence and assumptions.",
+            "scoring_criteria": {"required_groups": [["conclusion", "inference"], ["reason", "reasoned", "draw", "drawn", "reach", "reached"], ["evidence", "observation", "data"]]}
+          }
+        ]
+      },
+      {
+        "id": "connection",
+        "number": "02",
+        "title": "Connection check",
+        "subtitle": "Trace how evidence and reasoning support, limit, or challenge a claim.",
+        "tasks": [
+          {
+            "id": "reason-match-argument-ideas",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "connection",
+            "type": "matching",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "relationship_evidence": {"evidence-support": "evidence-support", "inference-scope": "inference-scope"},
+            "prompt": "Match each relationship to the principle it describes.",
+            "prompts": [
+              {"id": "evidence-support", "label": "Evidence and a claim"},
+              {"id": "inference-scope", "label": "An inference and its evidence"}
+            ],
+            "choices": [
+              {"id": "evidence-evaluates-claim", "text": "Evidence can support, weaken, or leave the claim unresolved"},
+              {"id": "inference-stays-in-scope", "text": "A conclusion should not go beyond what the evidence supports"}
+            ],
+            "relationship_evidence": {"evidence-support": "evidence-support", "inference-scope": "inference-scope"},
+            "correct_answer": {"evidence-support": "evidence-evaluates-claim", "inference-scope": "inference-stays-in-scope"},
+            "explanation": "Evidence can change how strongly a claim is supported. Conclusions should stay within the scope of the evidence.",
+            "scoring_criteria": {"matches": {"evidence-support": "evidence-evaluates-claim", "inference-scope": "inference-stays-in-scope"}}
+          },
+          {
+            "id": "reason-select-supported-steps",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "connection",
+            "type": "concept_select",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "relationship_evidence": {"evidence-support": "selected_relationships"},
+            "prompt": "A report claims that a neighborhood bike lane is used daily. Which findings are evidence relevant to that claim?",
+            "help": "Select the findings that are observations or records about use of the lane.",
+            "options": [
+              {"id": "counted-cyclists", "text": "A week of recorded cyclist counts on the lane"},
+              {"id": "resident-observation", "text": "Several dated observations of people riding there"},
+              {"id": "lane-is-popular-claim", "text": "The statement, \"The lane is popular.\""},
+              {"id": "guess-about-cyclists", "text": "A guess that more people probably cycle now"}
+            ],
+            "correct_answer": ["counted-cyclists", "resident-observation"],
+            "explanation": "Counts and dated observations are evidence about actual use. The claim and an unsupported guess do not provide observations or records of use.",
+            "scoring_criteria": {"expected_ids": ["counted-cyclists", "resident-observation"]}
+          },
+          {
+            "id": "reason-explain-evidence-scope",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "connection",
+            "type": "short_text",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "relationship_evidence": {"inference-scope": "key_ideas"},
+            "prompt": "How should evidence affect the scope of a conclusion drawn from a claim?",
+            "placeholder": "The conclusion should...",
+            "help": "Consider what a conclusion can responsibly say when evidence is limited.",
+            "correct_answer": "The inference should not go beyond what the evidence can support about the claim.",
+            "explanation": "A conclusion should match the strength, relevance, and scope of its evidence rather than making a broader inference than the evidence allows.",
+            "scoring_criteria": {"required_groups": [["conclusion", "inference"], ["evidence"], ["support", "justify", "warrant"], ["not", "avoid", "limit", "match"], ["claim", "scope", "broad"]]}
+          }
+        ]
+      },
+      {
+        "id": "integration",
+        "number": "03",
+        "title": "Integration challenge",
+        "subtitle": "Evaluate how well a conclusion follows from evidence and the way it was gathered.",
+        "tasks": [
+          {
+            "id": "reason-school-survey",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "integration",
+            "type": "application",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "context": "school-start-time-survey",
+            "prompt": "A school club asks 10 students who attend its meetings whether they prefer a later start. Eight say yes. The club concludes, \"All students will perform better if school starts later.\" Does the evidence support that conclusion?",
+            "approaches": [
+              {"id": "check-sample-and-outcome", "text": "Compare who was surveyed and what was measured with the broad conclusion."},
+              {"id": "accept-majority-as-proof", "text": "Treat eight of ten answers as proof that the conclusion is true for everyone."},
+              {"id": "ignore-the-survey", "text": "Disregard the responses without considering what they show."}
+            ],
+            "answer_prompt": "State whether the evidence supports the conclusion and why.",
+            "answer_placeholder": "The evidence... because...",
+            "explanation_prompt": "Discuss the sample, what was measured, and the scope of the claim.",
+            "explanation_placeholder": "The respondents were...; the survey measured...",
+            "correct_answer": "No. The evidence does not support the conclusion: the small club sample may not represent all students, and stated preference does not measure academic performance or establish a causal effect.",
+            "explanation": "Only 10 club attendees were surveyed, so the sample may be unrepresentative. The survey measured preference, not academic performance, and cannot establish that a later start causes better performance for all students.",
+            "scoring_criteria": {"approach_id": "check-sample-and-outcome", "answer_required_groups": [["does not support", "does not establish", "not enough evidence", "cannot establish"]], "explanation_groups": [["10", "ten", "small"], ["sample", "club", "represent"], ["prefer", "preference"], ["performance", "measure"], ["cause", "causal", "causes", "not show"]]}
+          },
+          {
+            "id": "reason-controlled-plant-test",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "integration",
+            "type": "application",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "context": "controlled-plant-fertilizer-trial",
+            "prompt": "In a trial, 40 tomato plants are randomly assigned to two groups. Both groups receive the same light and water; one group also receives fertilizer. The fertilized group averages more flowers. Does this evidence support the claim that fertilizer increased flowering in this trial?",
+            "approaches": [
+              {"id": "evaluate-controlled-comparison", "text": "Assess the comparison, assignment, measured outcome, and limits of the trial."},
+              {"id": "ignore-random-assignment", "text": "Reject the result because no comparison was made."},
+              {"id": "generalize-to-every-plant", "text": "Conclude fertilizer always increases flowering in every plant and condition."}
+            ],
+            "answer_prompt": "State how strongly the evidence supports the claim.",
+            "answer_placeholder": "The evidence... the claim for...",
+            "explanation_prompt": "Explain the role of random assignment, the comparison, and the limits.",
+            "explanation_placeholder": "The groups...; this supports... but...",
+            "correct_answer": "The controlled comparison supports the claim for this trial, though it does not prove the effect for every plant or condition.",
+            "explanation": "Random assignment and equal light and water make the comparison informative. The observed difference in flowers supports a causal claim in this trial, but its scope should not be extended automatically to every plant or setting.",
+            "scoring_criteria": {"approach_id": "evaluate-controlled-comparison", "answer_required_groups": [["support", "supports"], ["trial", "these conditions", "this test"]], "explanation_groups": [["random", "assigned"], ["same", "equal", "control"], ["comparison", "group"], ["flower", "flowers"], ["support", "supports", "evidence"], ["not", "limit", "every", "generalize"]]}
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "number": "04",
+        "title": "Transfer challenge",
+        "subtitle": "Use the same evidence-and-inference reasoning in a different setting.",
+        "tasks": [
+          {
+            "id": "reason-hospital-reminder-app",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "transfer",
+            "type": "application",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "context": "hospital-appointment-reminders",
+            "transfer_rationale": "This shifts from school surveys and plant trials to a health-service before-and-after comparison, where alternative explanations and causal claims must be considered.",
+            "prompt": "A clinic reports that missed appointments fell by 20% after it introduced a reminder app. It compares this year's records with last year's but has no comparison clinic. Does this establish that the app caused the decrease?",
+            "approaches": [
+              {"id": "check-alternative-explanations", "text": "Compare the before-and-after records and consider other changes that could explain the difference."},
+              {"id": "treat-after-as-cause", "text": "Assume the app caused the decrease because it came first."},
+              {"id": "dismiss-records", "text": "Ignore the records because they do not come from a randomized trial."}
+            ],
+            "answer_prompt": "State what the records do and do not establish.",
+            "answer_placeholder": "They show... but do not establish...",
+            "explanation_prompt": "Explain why the comparison may not isolate the app's effect.",
+            "explanation_placeholder": "Other changes over time could...",
+            "correct_answer": "The records show a decrease after the app was introduced, but without a comparison clinic or controls they do not establish that the app caused it.",
+            "explanation": "A before-and-after change is evidence of an association in time, but other changes between years may explain it. Without a comparison clinic or other controls, the causal inference is limited.",
+            "scoring_criteria": {"approach_id": "check-alternative-explanations", "answer_required_groups": [["does not establish", "cannot establish", "does not prove", "not establish"], ["cause", "caused", "causal"]], "explanation_groups": [["before", "after"], ["20%", "20 percent", "decrease", "fell", "change"], ["comparison", "control"], ["other", "alternative", "change"], ["cause", "causal"]]}
+          },
+          {
+            "id": "reason-river-filter-claim",
+            "subject": "Critical Reasoning",
+            "topic": "Evidence, claims, and conclusions",
+            "phase": "transfer",
+            "type": "application",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "context": "river-restoration-monitoring",
+            "transfer_rationale": "This applies claim scope and evidence quality to environmental monitoring, a different context from school, plant, or clinic data.",
+            "prompt": "After a factory installs a water filter, a team takes one sample at one river location and finds fewer suspended particles than expected. The factory claims the filter restored the entire river ecosystem. Is that conclusion warranted?",
+            "approaches": [
+              {"id": "check-measurement-and-scope", "text": "Compare the single measurement and location with the ecosystem-wide conclusion."},
+              {"id": "accept-one-sample-as-proof", "text": "Treat one sample as sufficient evidence about the entire ecosystem."},
+              {"id": "reject-any-measurement", "text": "Conclude that environmental samples can never provide useful evidence."}
+            ],
+            "answer_prompt": "State whether the sample warrants the full conclusion.",
+            "answer_placeholder": "The sample... but...",
+            "explanation_prompt": "Explain what the measurement can show and what it cannot establish.",
+            "explanation_placeholder": "One location and one measure cannot...",
+            "correct_answer": "No. One sample at one location may indicate fewer particles there, but it cannot establish that the filter restored the entire river ecosystem.",
+            "explanation": "The measurement is limited to one location, time, and indicator. It cannot establish that the filter restored the whole ecosystem; broader, repeated evidence and a suitable comparison would be needed.",
+            "scoring_criteria": {"approach_id": "check-measurement-and-scope", "answer_required_groups": [["does not", "not", "cannot"], ["warrant", "support", "establish", "justify"]], "explanation_groups": [["one", "single"], ["sample", "location"], ["particle", "measure", "indicator"], ["entire", "whole", "ecosystem"], ["not", "cannot"], ["cause", "caused", "causal", "causation", "filter"]]}
+          }
+        ]
+      }
+    ]
+  }
+]

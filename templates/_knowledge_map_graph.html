@@ -1,0 +1,87 @@
+<section class="knowledge-map-module" aria-labelledby="{{ map_id }}-heading">
+  <header class="knowledge-map-heading">
+    <div>
+      <p class="eyebrow">{% if knowledge_map.illustrative %}Illustrative sample{% else %}Evidence from this attempt{% endif %}</p>
+      <h2 id="{{ map_id }}-heading">{% if knowledge_map.illustrative %}Illustrative connection map{% else %}Knowledge Connection Map{% endif %}</h2>
+      <p>{{ knowledge_map.message }}</p>
+    </div>
+    {% if knowledge_map.illustrative %}
+      <span class="map-sample-badge">No student data</span>
+    {% endif %}
+  </header>
+
+  <div class="knowledge-map-grid">
+    <div class="knowledge-map-visual">
+      <div
+        class="knowledge-map-canvas"
+        id="{{ map_id }}-canvas"
+        data-cytoscape-map
+        data-map-data="{{ map_id }}-data"
+        aria-hidden="true"></div>
+      <p class="map-script-fallback" id="{{ map_id }}-fallback" role="status">Loading the interactive map…</p>
+      <ul class="knowledge-map-legend" aria-label="Map evidence legend">
+        <li><span class="map-state-swatch state-strong" aria-hidden="true"></span><span><strong>Strong evidence</strong><small>Mapped task criteria were met.</small></span></li>
+        <li><span class="map-state-swatch state-mixed" aria-hidden="true"></span><span><strong>Mixed evidence</strong><small>Some mapped tasks were met and some were not.</small></span></li>
+        <li><span class="map-state-swatch state-limited" aria-hidden="true"></span><span><strong>Limited evidence</strong><small>Needs further assessment; not a diagnosis.</small></span></li>
+        <li><span class="map-state-swatch state-insufficient" aria-hidden="true"></span><span><strong>Insufficient evidence</strong><small>Needs further assessment.</small></span></li>
+        <li><span class="map-state-swatch state-unassessed" aria-hidden="true"></span><span><strong>Not assessed</strong><small>No mapped task was defined.</small></span></li>
+      </ul>
+      <ul class="knowledge-map-line-legend" aria-label="Map connection styles">
+        <li><span class="map-line-swatch line-strong" aria-hidden="true"></span>Solid: strong relationship evidence</li>
+        <li><span class="map-line-swatch line-mixed" aria-hidden="true"></span>Dashed: mixed relationship evidence</li>
+        <li><span class="map-line-swatch line-limited" aria-hidden="true"></span>Dotted: limited or insufficient relationship evidence</li>
+        <li><span class="map-line-swatch line-task" aria-hidden="true"></span>Gray dashed: concept included in an integration or transfer task, not a new relationship</li>
+      </ul>
+    </div>
+
+    <aside
+      class="knowledge-map-evidence"
+      id="{{ map_id }}-evidence"
+      aria-live="polite"
+      aria-atomic="true">
+      <p class="map-evidence-empty">Choose a concept, relationship, or challenge in the map to review its evidence.</p>
+    </aside>
+  </div>
+
+  <details class="knowledge-map-text">
+    <summary>Read the map as text</summary>
+    <div class="knowledge-map-text-content">
+      <h3>Concepts</h3>
+      <ul>
+        {% for node in knowledge_map.nodes if node.kind == "concept" %}
+          <li>
+            <button class="map-select-button" type="button" data-map-select="{{ node.id }}" aria-controls="{{ map_id }}-evidence" aria-pressed="false">{{ node.label }} — {{ node.state_label }}</button>
+            <p>{{ node.description }} {{ node.evidence_summary }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <h3>Explicitly defined relationships</h3>
+      <ul>
+        {% for edge in knowledge_map.edges if edge.kind == "relationship" %}
+          <li>
+            <button class="map-select-button" type="button" data-map-select="{{ edge.id }}" aria-controls="{{ map_id }}-evidence" aria-pressed="false">{{ edge.source_label }} to {{ edge.target_label }} — {{ edge.state_label }}</button>
+            <p>{{ edge.relationship_label }}: {{ edge.description }} {{ edge.evidence_summary }}</p>
+          </li>
+        {% else %}
+          <li>No explicit relationships were defined for this assessment.</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Combined tasks</h3>
+      <ul>
+        {% for node in knowledge_map.nodes if node.kind in ("integration", "transfer") %}
+          <li>
+            <button class="map-select-button" type="button" data-map-select="{{ node.id }}" aria-controls="{{ map_id }}-evidence" aria-pressed="false">{{ node.label }} — {{ node.state_label }}</button>
+            <p>Concepts involved: {{ node.concept_labels|join(", ") }}. {{ node.evidence_summary }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </details>
+
+  <noscript>
+    <p class="map-script-fallback">The interactive diagram needs JavaScript. The text alternative above lists the concepts, relationships, and evidence states.</p>
+  </noscript>
+  <script type="application/json" id="{{ map_id }}-data">{{ knowledge_map|tojson }}</script>
+</section>

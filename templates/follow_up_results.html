@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Your challenge review · SYNAPSE{% endblock %}
+
+{% block content %}
+<section class="results-intro">
+  <div class="container assessment-container">
+    <a class="assessment-back-link" href="{{ url_for('assessment_catalog') }}">← Choose another subject</a>
+    <p class="eyebrow">{{ assessment.subject }} · Additional challenge</p>
+    <h1>Your new challenge review</h1>
+    <p class="assessment-lede">{{ challenge.title }} · This is one additional response, not a new diagnostic or a measure of improvement.</p>
+  </div>
+</section>
+
+<section class="results-body">
+  <div class="container assessment-container">
+    <section class="follow-up-review-card" aria-labelledby="follow-up-review-heading">
+      <p class="eyebrow">Your response, reviewed</p>
+      <h2 id="follow-up-review-heading">{{ challenge.task.prompt }}</h2>
+      {% if question.correctness is none %}
+        <p class="follow-up-status" data-status="insufficient" role="status">Not enough evidence yet. This response was incomplete; a missing answer is not counted as incorrect.</p>
+      {% elif question.correctness %}
+        <p class="follow-up-status" data-status="strong" role="status">Your response met the key criteria for this problem.</p>
+      {% else %}
+        <p class="follow-up-status" data-status="mixed" role="status">Some key criteria were not met in this response. One problem alone does not define your ability.</p>
+      {% endif %}
+      <dl class="follow-up-response">
+        <div>
+          <dt>Approach</dt>
+          <dd>{{ question.approach }}</dd>
+        </div>
+        <div>
+          <dt>Your answer</dt>
+          <dd>{{ question.answer }}</dd>
+        </div>
+        <div>
+          <dt>Your explanation</dt>
+          <dd>{{ question.explanation }}</dd>
+        </div>
+      </dl>
+      <details class="reasoning-review">
+        <summary>Review an example response</summary>
+        <p><strong>Example answer:</strong> {{ challenge.task.correct_answer }}</p>
+        <p>{{ challenge.task.explanation }}</p>
+      </details>
+    </section>
+    <p class="follow-up-disclaimer">This challenge response is stored separately from your original four-phase result. It does not revise that result or establish that your performance has changed.</p>
+    <a class="button button-primary" href="{{ url_for('assessment_catalog') }}">Explore another subject <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+{% endblock %}

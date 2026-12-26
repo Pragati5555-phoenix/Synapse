@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "assessment_macros.html" import task_card %}
+
+{% block title %}{{ assessment.title }} · SYNAPSE{% endblock %}
+
+{% block content %}
+<section class="assessment-intro">
+  <div class="container assessment-container">
+    <a class="assessment-back-link" href="{{ url_for('assessment_catalog') }}">← Choose a subject</a>
+    <p class="eyebrow">A four-phase learning investigation</p>
+    <h1>{{ assessment.title }}</h1>
+    <p class="assessment-lede">{{ assessment.description }}</p>
+    <p class="assessment-objective"><strong>Learning objective:</strong> {{ assessment.learning_objective }}</p>
+    <div class="assessment-meta">
+      <span>{{ assessment.subject }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ assessment.topic }}</span>
+      <span aria-hidden="true">·</span>
+      <span>About {{ assessment.estimated_minutes }} minutes</span>
+      <span aria-hidden="true">·</span>
+      <span>Responses are not graded for a course</span>
+    </div>
+    <div class="assessment-concepts">
+      <h2>Ideas you will explore</h2>
+      <ul>
+        {% for concept in assessment.concepts %}
+          <li><strong>{{ concept.name }}</strong><span>{{ concept.description }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="scoring-explainer">
+      <h2>How responses are reviewed</h2>
+      <ul>
+        {% for rule in assessment.scoring_guide %}
+          <li>{{ rule }}</li>
+        {% endfor %}
+      </ul>
+      <h3>How provisional patterns are formed</h3>
+      <ul>
+        {% for rule in assessment.diagnostic_guide %}
+          <li>{{ rule }}</li>
+        {% endfor %}
+      </ul>
+      <p>Skip any task you do not want to answer. A missing response is not counted as incorrect, and incomplete evidence will be identified in your results.</p>
+    </div>
+  </div>
+</section>
+
+<section class="assessment-body">
+  <div class="container assessment-container">
+    {% if error %}
+      <div class="form-error" role="alert" tabindex="-1" data-focus-on-load>{{ error }}</div>
+    {% endif %}
+    <ol class="phase-roadmap" aria-label="Assessment phases">
+      {% for phase in assessment.phases %}
+        <li><a href="#phase-{{ phase.id }}" data-phase-link {% if loop.first %}aria-current="step"{% endif %}><span>{{ phase.number }}</span>{{ phase.title }}</a></li>
+      {% endfor %}
+    </ol>
+    <div class="assessment-progress" data-assessment-progress hidden>
+      <p class="assessment-progress-label" data-progress-label aria-live="polite">Phase 1 of {{ assessment.phases|length }}: {{ assessment.phases[0].title }}</p>
+      <div class="assessment-progress-track" role="progressbar" aria-label="Current assessment phase" aria-valuemin="1" aria-valuemax="{{ assessment.phases|length }}" aria-valuenow="1" aria-valuetext="Phase 1 of {{ assessment.phases|length }}">
+        <span class="assessment-progress-fill" data-progress-fill></span>
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('assessment', slug=assessment.slug) }}">
+      {% for phase in assessment.phases %}
+        <section class="phase-section" id="phase-{{ phase.id }}" aria-labelledby="heading-{{ phase.id }}" tabindex="-1">
+          <header class="phase-heading">
+            <span class="phase-number">{{ phase.number }}</span>
+            <div>
+              <h2 id="heading-{{ phase.id }}">{{ phase.title }}</h2>
+              <p>{{ phase.subtitle }}</p>
+            </div>
+          </header>
+          <div class="task-stack">
+            {% for task in phase.tasks %}
+              {{ task_card(task, submitted) }}
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+      <div class="assessment-submit">
+        <p>Your answers are saved to this local research prototype so you can review them on the next page. They are not used to make a medical or psychological diagnosis.</p>
+        <button class="button button-primary button-large" type="submit" data-loading-label="Saving your responses...">Finish and review my answers <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

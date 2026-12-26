@@ -1,0 +1,1233 @@
+[
+  {
+    "assessment_slug": "mathematics-proportional-reasoning",
+    "categories": {
+      "foundation-repair": {
+        "title": "Rebuild a foundation",
+        "introduction": "Start with one idea at a time. The concepts shown below come from your recorded concept-check responses.",
+        "worked_example": {
+          "title": "A ratio can describe a share of a whole",
+          "steps": [
+            "A pattern has 2 green tiles for every 3 blue tiles: 5 equal parts altogether.",
+            "The green share is 2/5 of the pattern.",
+            "2/5 = 0.4 = 40%, so green tiles make up 40% of the whole."
+          ]
+        },
+        "activities": [
+          {
+            "id": "math-foundation-ratio-practice",
+            "title": "Practise reading a ratio",
+            "instruction": "A box has 3 red counters for every 5 blue counters. Explain what the ratio compares and how many total parts it describes.",
+            "hint": "Keep the two quantities in the same order as the ratio, then add the parts to find the whole.",
+            "task": {
+              "id": "math-foundation-ratio-practice-task",
+              "type": "short_text",
+              "required_concepts": ["ratio"],
+              "prompt": "Write what 3:5 means in this situation and state the total number of parts.",
+              "placeholder": "The ratio means...",
+              "help": "Use both quantities and explain what the two numbers count.",
+              "correct_answer": "There are 3 red counters for every 5 blue counters, giving 8 parts altogether.",
+              "explanation": "A ratio compares quantities in order. The total number of equal parts is 3 + 5 = 8.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["3 red", "three red"],
+                  ["5 blue", "five blue"],
+                  ["8 parts", "eight parts", "3 + 5"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "math-foundation-percent-practice",
+            "title": "Practise interpreting a percentage",
+            "instruction": "A reusable bottle is 20% full. Explain what 20% says about the whole bottle.",
+            "hint": "Percent means per hundred; imagine dividing the full bottle into 100 equal portions.",
+            "task": {
+              "id": "math-foundation-percent-practice-task",
+              "type": "short_text",
+              "required_concepts": ["percentage"],
+              "prompt": "Explain 20% using the words “whole” or “total.”",
+              "placeholder": "20% means...",
+              "help": "Describe how many of 100 equal portions are being considered.",
+              "correct_answer": "20% means 20 of every 100 equal parts of the whole bottle.",
+              "explanation": "A percentage expresses a proportion out of 100.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["20 out of 100", "20/100", "20 of every 100"],
+                  ["whole", "total"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "math-foundation-reassessment",
+          "title": "Check the idea independently",
+          "hint": "",
+          "task": {
+            "id": "math-foundation-reassessment-task",
+            "type": "short_text",
+            "required_concepts": ["ratio", "percentage"],
+            "prompt": "A tray has 12 green tiles and 8 blue tiles. What fraction of all the tiles are green, and what percentage is that? Explain how you found the whole.",
+            "placeholder": "The green share is...",
+            "help": "Answer without a hint; compare the green tiles with the total.",
+            "correct_answer": "There are 20 tiles altogether. Green tiles are 12/20 = 3/5 = 60% of the total.",
+            "explanation": "Add both groups to find the total, then compare the green group with that whole.",
+            "scoring_criteria": {
+              "required_groups": [
+                ["20", "twenty"],
+                ["12/20", "3/5", "12 out of 20"],
+                ["60%", "60 percent"],
+                ["total", "whole"]
+              ]
+            }
+          }
+        }
+      },
+      "connection-building": {
+        "title": "Build the connections",
+        "introduction": "Compare what changes with what stays in the same relationship.",
+        "comparison": {
+          "title": "Two batches, one relationship",
+          "first": "A drink uses 2 scoops of mix for every 5 cups of water.",
+          "second": "A larger drink uses 4 scoops of mix for every 10 cups of water.",
+          "prompt": "What changed between the batches, and why is the mix-to-water relationship still the same?"
+        },
+        "why_it_matters": "Recognizing an equivalent ratio lets you scale a plan without changing its meaning, and lets you compare a part with the whole when finding a percentage.",
+        "activities": [
+          {
+            "id": "math-connection-compare-practice",
+            "title": "Explain the relationship",
+            "instruction": "Use the two batches above to describe how paired amounts change together.",
+            "hint": "Compare each second amount with its first amount, then compare the ratios 2:5 and 4:10.",
+            "task": {
+              "id": "math-connection-compare-task",
+              "type": "short_text",
+              "required_concepts": ["ratio", "proportionality"],
+              "prompt": "Explain why 2:5 and 4:10 describe the same mix-to-water relationship.",
+              "placeholder": "Both amounts...",
+              "help": "Mention the factor applied to both quantities.",
+              "correct_answer": "Both amounts are multiplied by 2, so the ratio stays equivalent at 2:5 and 4:10.",
+              "explanation": "Multiplying both parts of a ratio by the same factor preserves the relationship.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["both", "each"],
+                  ["multiplied by 2", "doubled", "factor of 2"],
+                  ["same ratio", "equivalent", "2:5", "4:10"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "math-connection-match-practice",
+            "title": "Match the relationship to its meaning",
+            "instruction": "Match each idea with the proportional-reasoning statement it describes.",
+            "hint": "A part-to-whole comparison is useful for percentages; scaling paired quantities preserves a ratio.",
+            "task": {
+              "id": "math-connection-match-task",
+              "type": "matching",
+              "required_concepts": ["ratio", "percentage", "proportionality"],
+              "prompt": "Match each relationship with its meaning.",
+              "prompts": [
+                {"id": "part-whole", "label": "Part compared with the whole"},
+                {"id": "paired-scale", "label": "Two linked quantities scaled together"}
+              ],
+              "choices": [
+                {"id": "percentage-share", "text": "Express the part as a share out of 100"},
+                {"id": "preserve-ratio", "text": "Multiply both quantities by the same factor"}
+              ],
+              "correct_answer": {
+                "part-whole": "percentage-share",
+                "paired-scale": "preserve-ratio"
+              },
+              "explanation": "A percentage is a part-to-whole proportion expressed out of 100. Equivalent ratios come from scaling both linked quantities together.",
+              "scoring_criteria": {
+                "matches": {
+                  "part-whole": "percentage-share",
+                  "paired-scale": "preserve-ratio"
+                }
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "math-connection-reassessment",
+          "title": "Check the connection independently",
+          "hint": "",
+          "task": {
+            "id": "math-connection-reassessment-task",
+            "type": "matching",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "prompt": "Match each description to the proportional relationship it uses.",
+            "prompts": [
+              {"id": "share", "label": "Expressing 3 of 12 equal parts as a percentage"},
+              {"id": "scale", "label": "Changing 4:7 to 12:21"}
+            ],
+            "choices": [
+              {"id": "out-of-hundred", "text": "Compare a part with the whole and express it out of 100"},
+              {"id": "same-factor", "text": "Multiply both ratio parts by the same number"}
+            ],
+            "correct_answer": {
+              "share": "out-of-hundred",
+              "scale": "same-factor"
+            },
+            "explanation": "3 of 12 is a part-to-whole comparison. Scaling 4:7 by 3 gives the equivalent ratio 12:21.",
+            "scoring_criteria": {
+              "matches": {
+                "share": "out-of-hundred",
+                "scale": "same-factor"
+              }
+            }
+          }
+        }
+      },
+      "integration-practice": {
+        "title": "Practise combining the ideas",
+        "introduction": "Plan how the ratio, total, and percentage fit together before calculating.",
+        "structured_steps": [
+          "Name the two quantities and preserve their order.",
+          "Find the total number of ratio parts.",
+          "Use the part-to-whole fraction to find the amount and percentage."
+        ],
+        "partial_solution": {
+          "title": "Start a worked plan",
+          "prompt": "A banner uses 2 violet panels for every 3 gold panels. The banner has 40 panels.",
+          "steps": [
+            "Total ratio parts: 2 + 3 = 5.",
+            "Violet is 2/5 of the banner.",
+            "Now apply that share to 40 panels and express it as a percentage."
+          ]
+        },
+        "activities": [
+          {
+            "id": "math-integration-guided-practice",
+            "title": "Guided integration challenge",
+            "instruction": "A garden path uses 3 pale stones for every 7 dark stones. A section has 50 stones in all. Find the number and percentage of pale stones.",
+            "hint": "First find the total parts. Then use the pale share of those parts with 50.",
+            "task": {
+              "id": "math-integration-guided-task",
+              "type": "application",
+              "required_concepts": ["ratio", "percentage", "proportionality"],
+              "prompt": "How many pale stones are there, and what percentage of the section are they?",
+              "approaches": [
+                {"id": "find-share", "text": "Find the pale share of the total ratio parts, then apply it to 50."},
+                {"id": "use-ratio-number", "text": "Use 3 as the number of pale stones."}
+              ],
+              "answer_prompt": "Give the number and percentage.",
+              "answer_placeholder": "... stones, ...%",
+              "explanation_prompt": "Explain how the ratio and total connect.",
+              "explanation_placeholder": "There are ... total parts, so...",
+              "correct_answer": "15 pale stones, which are 30% of the section.",
+              "explanation": "There are 10 total parts. Pale stones are 3/10 of 50, or 15; 3/10 is 30%.",
+              "scoring_criteria": {
+                "approach_id": "find-share",
+                "answer_required_groups": [
+                  ["15 stones", "15 pale"],
+                  ["30%", "30 percent"]
+                ],
+                "explanation_groups": [
+                  ["10 total parts", "3 + 7"],
+                  ["3/10", "three tenths"],
+                  ["50", "fifty"],
+                  ["30%", "30 percent"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "math-integration-independent-practice",
+            "title": "Similar problem, try independently",
+            "instruction": "A stage-lighting kit contains 1 amber filter for every 4 clear filters. A kit has 35 filters. Find the amber count and its percentage of the kit.",
+            "hint": "If you need it, first identify the total parts represented by 1:4.",
+            "task": {
+              "id": "math-integration-independent-task",
+              "type": "application",
+              "required_concepts": ["ratio", "percentage", "proportionality"],
+              "prompt": "How many amber filters are there, and what percentage of the kit are they?",
+              "approaches": [
+                {"id": "one-of-five", "text": "Treat the amber filters as 1 of the 5 total ratio parts."},
+                {"id": "subtract-count", "text": "Subtract the two ratio numbers from the filter count."}
+              ],
+              "answer_prompt": "Give the count and percentage.",
+              "answer_placeholder": "... filters, ...%",
+              "explanation_prompt": "Explain how the equal ratio parts scale to the kit.",
+              "explanation_placeholder": "The ratio has ... parts, so...",
+              "correct_answer": "7 amber filters, which are 20% of the kit.",
+              "explanation": "There are 5 total ratio parts. Each part represents 7 filters, so 1 part is 7 filters and 1/5 of the kit is 20%.",
+              "scoring_criteria": {
+                "approach_id": "one-of-five",
+                "answer_required_groups": [
+                  ["7 filters", "7 amber"],
+                  ["20%", "20 percent"]
+                ],
+                "explanation_groups": [
+                  ["5 total", "five total", "1 + 4"],
+                  ["7", "seven"],
+                  ["one fifth", "1/5"],
+                  ["20%", "20 percent"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "math-integration-reassessment",
+          "title": "Independent integration reassessment",
+          "hint": "",
+          "task": {
+            "id": "math-integration-reassessment-task",
+            "type": "application",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "prompt": "A print uses 2 teal squares for every 6 white squares. A design has 56 squares. How many are teal, and what percentage of the design are they?",
+            "approaches": [
+              {"id": "share-total", "text": "Find the teal share of all ratio parts, then apply it to 56."},
+              {"id": "multiply-by-six", "text": "Multiply 56 by the second ratio number."}
+            ],
+            "answer_prompt": "Give the teal count and percentage.",
+            "answer_placeholder": "... squares, ...%",
+            "explanation_prompt": "Explain how you used the ratio to find the part and percentage.",
+            "explanation_placeholder": "The ratio has ... total parts...",
+            "correct_answer": "14 teal squares, which are 25% of the design.",
+            "explanation": "There are 8 total parts. Teal is 2/8 = 1/4 of 56, or 14 squares; one quarter is 25%.",
+            "scoring_criteria": {
+              "approach_id": "share-total",
+              "answer_required_groups": [
+                ["14 squares", "14 teal"],
+                ["25%", "25 percent"]
+              ],
+              "explanation_groups": [
+                ["8 total parts", "2 + 6"],
+                ["2/8", "1/4", "one quarter"],
+                ["56", "fifty six"],
+                ["25%", "25 percent"]
+              ]
+            }
+          }
+        }
+      },
+      "transfer-practice": {
+        "title": "Carry the relationship to a new context",
+        "introduction": "The setting has changed. Look for the proportional relationship underneath it.",
+        "new_context": "A cyclist covers 12 km in 30 minutes at a steady pace. The same pace is maintained for a longer ride.",
+        "reflection_prompt": "Compare this rate problem with a ratio problem you already know. Which paired quantities play the same roles?",
+        "activities": [
+          {
+            "id": "math-transfer-concepts-practice",
+            "title": "Choose the concepts that apply",
+            "instruction": "For the cyclist scenario, identify the concepts needed to predict travel time and compare it with a two-hour ride.",
+            "hint": "Ask which quantities change together at a steady pace, then compare a part of two hours with the whole.",
+            "task": {
+              "id": "math-transfer-concepts-task",
+              "type": "concept_select",
+              "required_concepts": ["ratio", "percentage", "proportionality"],
+              "prompt": "Select the concepts that help solve this scenario.",
+              "help": "Choose all concepts that apply.",
+              "options": [
+                {"id": "ratio", "text": "Ratio or rate"},
+                {"id": "percentage", "text": "Percentage"},
+                {"id": "proportionality", "text": "Proportional relationship"},
+                {"id": "unrelated-area", "text": "Area of a rectangle"}
+              ],
+              "correct_answer": ["ratio", "percentage", "proportionality"],
+              "explanation": "A steady distance-to-time rate is proportional, and a percentage can compare the resulting travel time with two hours.",
+              "scoring_criteria": {"expected_ids": ["ratio", "percentage", "proportionality"]}
+            }
+          },
+          {
+            "id": "math-transfer-independent-practice",
+            "title": "Solve and reflect",
+            "instruction": "Use the cyclist scenario. How long would a 42 km ride take, and what percentage of two hours is that? Include a comparison with a familiar ratio situation.",
+            "hint": "Find the number of 12 km intervals in 42 km before comparing minutes with 120.",
+            "task": {
+              "id": "math-transfer-independent-task",
+              "type": "application",
+              "required_concepts": ["ratio", "percentage", "proportionality"],
+              "prompt": "Find the travel time and its percentage of two hours. Explain the relationship you used.",
+              "approaches": [
+                {"id": "steady-rate", "text": "Scale distance and time by the same factor."},
+                {"id": "add-distance", "text": "Add the extra distance directly to the travel time."}
+              ],
+              "answer_prompt": "Give the travel time and percentage of two hours.",
+              "answer_placeholder": "... minutes, ...%",
+              "explanation_prompt": "Explain the rate and reflect on how it compares with a familiar ratio.",
+              "explanation_placeholder": "At a steady pace..., just as...",
+              "correct_answer": "The ride takes 105 minutes, which is 87.5% of two hours.",
+              "explanation": "42 km is 3.5 times 12 km, so the time is 3.5 times 30 minutes, or 105 minutes. 105/120 = 87.5%. Distance and time scale together just like paired quantities in an equivalent ratio.",
+              "scoring_criteria": {
+                "approach_id": "steady-rate",
+                "answer_required_groups": [
+                  ["105 minutes", "105 min", "1 hour 45 minutes"],
+                  ["87.5%", "87.5 percent"]
+                ],
+                "explanation_groups": [
+                  ["3.5", "seven halves"],
+                  ["30 minutes", "30 min"],
+                  ["105/120", "105 divided by 120"],
+                  ["ratio", "scale together", "proportional"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "math-transfer-reassessment",
+          "title": "Independent transfer reassessment",
+          "hint": "",
+          "task": {
+            "id": "math-transfer-reassessment-task",
+            "type": "application",
+            "required_concepts": ["ratio", "percentage", "proportionality"],
+            "prompt": "A water pump fills 18 litres in 24 minutes at a steady rate. How long will 45 litres take, and what percentage of 60 minutes is that?",
+            "approaches": [
+              {"id": "scale-flow", "text": "Scale litres and minutes by the same factor."},
+              {"id": "subtract-minutes", "text": "Subtract the volume difference from 24 minutes."}
+            ],
+            "answer_prompt": "Give the time and percentage of an hour.",
+            "answer_placeholder": "... minutes, ...%",
+            "explanation_prompt": "Explain how the steady rate and percentage connect.",
+            "explanation_placeholder": "The volume scales by..., so...",
+            "correct_answer": "The pump takes 60 minutes, which is 100% of an hour.",
+            "explanation": "45 litres is 2.5 times 18 litres, so the time is 2.5 times 24 minutes, or 60 minutes. 60 of 60 minutes is 100% of the whole hour.",
+            "scoring_criteria": {
+              "approach_id": "scale-flow",
+              "answer_required_groups": [
+                ["60 minutes", "60 min", "one hour"],
+                ["100%", "100 percent"]
+              ],
+              "explanation_groups": [
+                ["2.5", "five halves"],
+                ["24 minutes", "24 min"],
+                ["60 of 60", "60/60"],
+                ["percentage", "whole hour"]
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "assessment_slug": "science-force-mass-acceleration",
+    "categories": {
+      "foundation-repair": {
+        "title": "Rebuild a foundation",
+        "introduction": "Start with one physical quantity at a time. The concepts shown below come from your recorded concept-check responses.",
+        "worked_example": {
+          "title": "Relate force, mass, and acceleration",
+          "steps": [
+            "Newton's second law is F = ma, so acceleration is net force divided by mass.",
+            "A 12 N net force on a 3 kg object gives 12/3 = 4 m/s^2.",
+            "With the same force on 6 kg, acceleration is 12/6 = 2 m/s^2."
+          ]
+        },
+        "activities": [
+          {
+            "id": "science-foundation-force-practice",
+            "title": "Describe net force",
+            "instruction": "Think about several pushes and pulls acting on one object. The net force describes their combined effect.",
+            "hint": "When forces balance, their vector sum is zero even though forces are still acting.",
+            "task": {
+              "id": "science-foundation-force-task",
+              "type": "short_text",
+              "required_concepts": ["force"],
+              "prompt": "What does net force describe, and what is the net force when all forces on an object balance?",
+              "placeholder": "Net force describes...",
+              "help": "Explain the combined push or pull.",
+              "correct_answer": "Net force is the combined force on an object; balanced forces have zero net force.",
+              "explanation": "Net force is the vector sum of forces. Balanced forces have a zero vector sum.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["combined force", "sum of forces", "total force"],
+                  ["zero", "0 n"],
+                  ["balanced", "cancel"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "science-foundation-acceleration-practice",
+            "title": "Describe acceleration",
+            "instruction": "Acceleration describes a change in velocity, not only an increase in speed.",
+            "hint": "A direction change also changes velocity, even if speed stays constant.",
+            "task": {
+              "id": "science-foundation-acceleration-task",
+              "type": "short_text",
+              "required_concepts": ["acceleration"],
+              "prompt": "What does acceleration measure, and can a change in direction count as acceleration?",
+              "placeholder": "Acceleration measures...",
+              "help": "Include velocity and explain whether direction matters.",
+              "correct_answer": "Yes. Acceleration is the rate of change of velocity; changing direction is a change in velocity.",
+              "explanation": "Velocity includes both speed and direction, so either can change during acceleration.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["change in velocity", "rate of change of velocity"],
+                  ["direction", "turning"],
+                  ["yes", "can"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "science-foundation-reassessment",
+          "title": "Check the idea independently",
+          "hint": "",
+          "task": {
+            "id": "science-foundation-reassessment-task",
+            "type": "short_text",
+            "required_concepts": ["acceleration"],
+            "prompt": "A cyclist's velocity changes by 4 m/s each second. What is the cyclist's acceleration, and what does that value describe?",
+            "placeholder": "The acceleration is...",
+            "help": "State a value with units and describe the change in velocity.",
+            "correct_answer": "The acceleration is 4 m/s^2; velocity changes by 4 m/s each second.",
+            "explanation": "Acceleration is the rate at which velocity changes over time.",
+            "scoring_criteria": {
+              "required_groups": [
+                ["4 m/s2", "4 m/s^2", "4 meters per second squared"],
+                ["velocity"],
+                ["each second", "per second"]
+              ]
+            }
+          }
+        }
+      },
+      "connection-building": {
+        "title": "Build the connections",
+        "introduction": "Hold one quantity steady while noticing how the other relationship changes.",
+        "comparison": {
+          "title": "Two controlled comparisons",
+          "first": "At the same mass, a larger net force produces a larger acceleration.",
+          "second": "At the same net force, a larger mass produces a smaller acceleration.",
+          "prompt": "What is held constant in each comparison, and what happens to acceleration?"
+        },
+        "why_it_matters": "Knowing which quantity is held constant helps you predict motion instead of treating force, mass, and acceleration as separate facts.",
+        "activities": [
+          {
+            "id": "science-connection-compare-practice",
+            "title": "Explain what changes",
+            "instruction": "Use the two comparisons above to explain the different roles of force and mass.",
+            "hint": "Say “at fixed mass” for the first comparison and “at fixed force” for the second.",
+            "task": {
+              "id": "science-connection-compare-task",
+              "type": "short_text",
+              "required_concepts": ["force", "mass", "acceleration"],
+              "prompt": "Complete the relationship: at fixed mass, acceleration changes with ___; at fixed net force, acceleration changes inversely with ___.",
+              "placeholder": "At fixed mass...",
+              "help": "Name the quantity that changes in each comparison.",
+              "correct_answer": "At fixed mass, acceleration changes with net force; at fixed net force, acceleration changes inversely with mass.",
+              "explanation": "From F = ma, acceleration is proportional to force and inversely proportional to mass when the other variable is held fixed.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["force", "net force"],
+                  ["mass"],
+                  ["fixed", "held constant"],
+                  ["acceleration"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "science-connection-match-practice",
+            "title": "Match a change with its effect",
+            "instruction": "Match each controlled change with its effect on acceleration.",
+            "hint": "Use a = F/m and keep the stated quantity fixed.",
+            "task": {
+              "id": "science-connection-match-task",
+              "type": "matching",
+              "required_concepts": ["force", "mass", "acceleration"],
+              "prompt": "Match each relationship to its prediction.",
+              "prompts": [
+                {"id": "fixed-mass", "label": "Net force increases while mass is fixed"},
+                {"id": "fixed-force", "label": "Mass increases while net force is fixed"}
+              ],
+              "choices": [
+                {"id": "acceleration-rises", "text": "Acceleration increases"},
+                {"id": "acceleration-falls", "text": "Acceleration decreases"}
+              ],
+              "correct_answer": {
+                "fixed-mass": "acceleration-rises",
+                "fixed-force": "acceleration-falls"
+              },
+              "explanation": "At fixed mass, more net force means more acceleration. At fixed force, more mass means less acceleration.",
+              "scoring_criteria": {
+                "matches": {
+                  "fixed-mass": "acceleration-rises",
+                  "fixed-force": "acceleration-falls"
+                }
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "science-connection-reassessment",
+          "title": "Check the connection independently",
+          "hint": "",
+          "task": {
+            "id": "science-connection-reassessment-task",
+            "type": "matching",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "prompt": "Match the controlled change with its acceleration effect.",
+            "prompts": [
+              {"id": "double-force", "label": "Double net force at the same mass"},
+              {"id": "double-mass", "label": "Double mass at the same net force"}
+            ],
+            "choices": [
+              {"id": "double-a", "text": "Acceleration doubles"},
+              {"id": "half-a", "text": "Acceleration is halved"}
+            ],
+            "correct_answer": {
+              "double-force": "double-a",
+              "double-mass": "half-a"
+            },
+            "explanation": "The relationship a = F/m means acceleration doubles with force at fixed mass and halves with mass at fixed force.",
+            "scoring_criteria": {
+              "matches": {
+                "double-force": "double-a",
+                "double-mass": "half-a"
+              }
+            }
+          }
+        }
+      },
+      "integration-practice": {
+        "title": "Practise combining the ideas",
+        "introduction": "Use a deliberate sequence: identify the net force, identify the mass, then relate both to acceleration.",
+        "structured_steps": [
+          "Write the relationship F = ma.",
+          "Rearrange it to a = F/m for the quantity being asked about.",
+          "Keep units and any changed mass or force explicit."
+        ],
+        "partial_solution": {
+          "title": "Start a worked plan",
+          "prompt": "A test sled experiences 60 N of net force and has a mass of 10 kg. A 10 kg load is added while the net force stays the same.",
+          "steps": [
+            "Initial setup: a = F/m = 60/10.",
+            "New mass: 10 kg + 10 kg = 20 kg.",
+            "Use the same relationship again to find the new acceleration."
+          ]
+        },
+        "activities": [
+          {
+            "id": "science-integration-guided-practice",
+            "title": "Guided integration challenge",
+            "instruction": "A testing rig exerts 100 N on a 20 kg instrument. A 20 kg module is added while the same net force is maintained. Find the acceleration before and after.",
+            "hint": "Calculate each acceleration using the same force and the appropriate total mass.",
+            "task": {
+              "id": "science-integration-guided-task",
+              "type": "application",
+              "required_concepts": ["force", "mass", "acceleration"],
+              "prompt": "What are the two accelerations?",
+              "approaches": [
+                {"id": "divide-force-mass", "text": "Use a = F/m with the original and new total masses."},
+                {"id": "multiply-force-mass", "text": "Multiply force by mass in each setup."}
+              ],
+              "answer_prompt": "State both accelerations with units.",
+              "answer_placeholder": "Initially..., after the module...",
+              "explanation_prompt": "Explain how force and mass work together in your calculation.",
+              "explanation_placeholder": "Using a = F/m...",
+              "correct_answer": "The initial acceleration is 5 m/s^2; after the mass becomes 40 kg, it is 2.5 m/s^2.",
+              "explanation": "Divide net force by mass each time: with 100 N and 20 kg, a = 100/20 = 5 m/s^2. With the same force and 40 kg, a = 100/40 = 2.5 m/s^2.",
+              "scoring_criteria": {
+                "approach_id": "divide-force-mass",
+                "answer_required_groups": [
+                  ["5 m/s2", "5 m/s^2", "5 meters per second squared"],
+                  ["2.5 m/s2", "2.5 m/s^2", "2.5 meters per second squared"]
+                ],
+                "explanation_groups": [
+                  ["100", "one hundred"],
+                  ["20", "40"],
+                  ["divide", "divided", "a = f/m"],
+                  ["same force", "net force"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "science-integration-independent-practice",
+            "title": "Similar problem, try independently",
+            "instruction": "An underwater camera sled experiences 120 N of net force and has a mass of 30 kg. An extra 10 kg camera is attached without changing the net force. Find both accelerations.",
+            "hint": "The second mass is the original mass plus the camera's mass.",
+            "task": {
+              "id": "science-integration-independent-task",
+              "type": "application",
+              "required_concepts": ["force", "mass", "acceleration"],
+              "prompt": "Find the acceleration before and after the camera is attached.",
+              "approaches": [
+                {"id": "use-total-mass", "text": "Divide the net force by each total mass."},
+                {"id": "subtract-mass", "text": "Subtract the camera mass from the force."}
+              ],
+              "answer_prompt": "State both accelerations with units.",
+              "answer_placeholder": "Before..., after...",
+              "explanation_prompt": "Explain why the second value changes.",
+              "explanation_placeholder": "The force stays..., while...",
+              "correct_answer": "The acceleration changes from 4 m/s^2 to 3 m/s^2.",
+              "explanation": "Initially 120/30 = 4 m/s^2. The same net force of 120 N is used again with the new total mass of 40 kg, so 120/40 = 3 m/s^2.",
+              "scoring_criteria": {
+                "approach_id": "use-total-mass",
+                "answer_required_groups": [
+                  ["4 m/s2", "4 m/s^2", "4 meters per second squared"],
+                  ["3 m/s2", "3 m/s^2", "3 meters per second squared"]
+                ],
+                "explanation_groups": [
+                  ["120", "one hundred twenty"],
+                  ["30", "40"],
+                  ["mass increases", "new total mass", "40 kg"],
+                  ["same force", "same net force", "net force stays"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "science-integration-reassessment",
+          "title": "Independent integration reassessment",
+          "hint": "",
+          "task": {
+            "id": "science-integration-reassessment-task",
+            "type": "application",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "prompt": "A rail-inspection drone experiences a net thrust of 84 N and has a mass of 12 kg. A 12 kg sensor is added while the net thrust remains constant. Find the acceleration before and after.",
+            "approaches": [
+              {"id": "recalculate-mass", "text": "Use a = F/m with the original and new total masses."},
+              {"id": "add-thrust", "text": "Add the sensor mass to the net thrust."}
+            ],
+            "answer_prompt": "State both accelerations with units.",
+            "answer_placeholder": "Before..., after...",
+            "explanation_prompt": "Explain the role of the unchanged net thrust and changed mass.",
+            "explanation_placeholder": "The net thrust..., so...",
+            "correct_answer": "The acceleration changes from 7 m/s^2 to 3.5 m/s^2.",
+            "explanation": "84/12 = 7 m/s^2. The same net thrust of 84 N is used with the new total mass of 24 kg, so 84/24 = 3.5 m/s^2.",
+            "scoring_criteria": {
+              "approach_id": "recalculate-mass",
+              "answer_required_groups": [
+                ["7 m/s2", "7 m/s^2", "7 meters per second squared"],
+                ["3.5 m/s2", "3.5 m/s^2", "3.5 meters per second squared"]
+              ],
+              "explanation_groups": [
+                ["84", "eighty four"],
+                ["12", "24"],
+                ["same thrust", "same net thrust", "net thrust stays", "same net force"],
+                ["mass", "total mass"]
+              ]
+            }
+          }
+        }
+      },
+      "transfer-practice": {
+        "title": "Carry the relationship to a new context",
+        "introduction": "The setting is different, but the relationship among net force, mass, and acceleration still applies.",
+        "new_context": "A vertical test rig keeps an upward net force of 48 N on a 16 kg research capsule. An 8 kg package is added, and the rig adjusts so the net force remains 48 N.",
+        "reflection_prompt": "Compare this controlled test with a familiar motion problem. Which quantities match, and which relationship stays the same?",
+        "activities": [
+          {
+            "id": "science-transfer-concepts-practice",
+            "title": "Choose the concepts that apply",
+            "instruction": "Identify the quantities needed to predict the capsule's acceleration before and after the package is added.",
+            "hint": "Look for the quantity kept constant and the quantity that changes.",
+            "task": {
+              "id": "science-transfer-concepts-task",
+              "type": "concept_select",
+              "required_concepts": ["force", "mass", "acceleration"],
+              "prompt": "Select the concepts needed to reason about the change.",
+              "help": "Choose all that apply.",
+              "options": [
+                {"id": "force", "text": "Net force"},
+                {"id": "mass", "text": "Mass"},
+                {"id": "acceleration", "text": "Acceleration"},
+                {"id": "volume", "text": "Volume of the capsule"}
+              ],
+              "correct_answer": ["force", "mass", "acceleration"],
+              "explanation": "Newton's second law relates net force and mass to acceleration.",
+              "scoring_criteria": {"expected_ids": ["force", "mass", "acceleration"]}
+            }
+          },
+          {
+            "id": "science-transfer-independent-practice",
+            "title": "Predict and compare",
+            "instruction": "Find the capsule's upward acceleration before and after the package is added. Compare the relationship with a familiar force-and-mass example.",
+            "hint": "The new total mass is 24 kg; use the same 48 N net force in both calculations.",
+            "task": {
+              "id": "science-transfer-independent-task",
+              "type": "application",
+              "required_concepts": ["force", "mass", "acceleration"],
+              "prompt": "State both accelerations and explain the shared relationship.",
+              "approaches": [
+                {"id": "apply-law-twice", "text": "Use a = F/m for both masses."},
+                {"id": "subtract-package", "text": "Subtract the package mass from the net force."}
+              ],
+              "answer_prompt": "Give the upward acceleration before and after.",
+              "answer_placeholder": "... m/s^2 before, ... m/s^2 after",
+              "explanation_prompt": "Explain the effect of mass and compare it with a familiar situation.",
+              "explanation_placeholder": "The same net force acts..., just as...",
+              "correct_answer": "The acceleration changes from 3 m/s^2 to 2 m/s^2 upward.",
+              "explanation": "48/16 = 3 m/s^2. After adding 8 kg, the mass is 24 kg and 48/24 = 2 m/s^2. With force fixed, greater mass produces less acceleration.",
+              "scoring_criteria": {
+                "approach_id": "apply-law-twice",
+                "answer_required_groups": [
+                  ["3 m/s2", "3 m/s^2", "3 meters per second squared"],
+                  ["2 m/s2", "2 m/s^2", "2 meters per second squared"]
+                ],
+                "explanation_groups": [
+                  ["48", "forty eight"],
+                  ["16", "24"],
+                  ["same force", "fixed force", "force fixed", "net force"],
+                  ["greater mass", "more mass", "less acceleration"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "science-transfer-reassessment",
+          "title": "Independent transfer reassessment",
+          "hint": "",
+          "task": {
+            "id": "science-transfer-reassessment-task",
+            "type": "application",
+            "required_concepts": ["force", "mass", "acceleration"],
+            "prompt": "A marine survey drone experiences a constant net thrust of 54 N and has a mass of 9 kg. A 9 kg sensor is attached while thrust stays constant. Predict its acceleration before and after.",
+            "approaches": [
+              {"id": "use-constant-thrust", "text": "Divide the same net thrust by each total mass."},
+              {"id": "add-thrust-mass", "text": "Add the sensor mass to the thrust value."}
+            ],
+            "answer_prompt": "Give both accelerations with units.",
+            "answer_placeholder": "... m/s^2 before, ... m/s^2 after",
+            "explanation_prompt": "Explain how the same relationship works in this new setting.",
+            "explanation_placeholder": "The thrust stays..., while...",
+            "correct_answer": "The acceleration changes from 6 m/s^2 to 3 m/s^2.",
+            "explanation": "54/9 = 6 m/s^2. The same net thrust of 54 N is used with the new total mass of 18 kg, so 54/18 = 3 m/s^2.",
+            "scoring_criteria": {
+              "approach_id": "use-constant-thrust",
+              "answer_required_groups": [
+                ["6 m/s2", "6 m/s^2", "6 meters per second squared"],
+                ["3 m/s2", "3 m/s^2", "3 meters per second squared"]
+              ],
+              "explanation_groups": [
+                ["54", "fifty four"],
+                ["9", "18"],
+                ["same thrust", "same net thrust", "same net force", "constant force"],
+                ["mass", "acceleration"]
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "assessment_slug": "critical-reasoning-evidence-claims",
+    "categories": {
+      "foundation-repair": {
+        "title": "Rebuild a foundation",
+        "introduction": "Start by separating what someone claims, what was observed, and what can reasonably be inferred.",
+        "worked_example": {
+          "title": "Separate a claim from its evidence",
+          "steps": [
+            "Claim: A new library display increased visits.",
+            "Evidence: The library recorded more visits during the week the display opened.",
+            "Inference: Visits rose during that week, but the timing alone does not show that the display caused the rise."
+          ]
+        },
+        "activities": [
+          {
+            "id": "reason-foundation-claim-practice",
+            "title": "Identify a claim",
+            "instruction": "A report says, “The new crossing light made the road safer.” Treat that sentence as a claim to examine.",
+            "hint": "A claim is the statement someone wants the evidence to support.",
+            "task": {
+              "id": "reason-foundation-claim-task",
+              "type": "short_text",
+              "required_concepts": ["claim"],
+              "prompt": "What is the claim in the report, and what kind of information would count as evidence about it?",
+              "placeholder": "The claim is...",
+              "help": "Separate the statement being tested from observations that could support it.",
+              "correct_answer": "The claim is that the crossing light made the road safer; evidence could include records of near misses or crashes.",
+              "explanation": "A claim is a statement that can be evaluated. Evidence consists of observations or records relevant to it.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["crossing light", "road safer", "made the road safer"],
+                  ["evidence", "records", "observations"],
+                  ["crashes", "near misses", "incidents"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "reason-foundation-inference-practice",
+            "title": "Keep an inference within the evidence",
+            "instruction": "A single late bus arrived on time today. Avoid turning one observation into a claim about every day.",
+            "hint": "Ask how many observations the evidence covers and what conclusion that scope supports.",
+            "task": {
+              "id": "reason-foundation-inference-task",
+              "type": "short_text",
+              "required_concepts": ["evidence", "inference"],
+              "prompt": "What can be inferred from one bus arriving on time today, and what cannot be inferred?",
+              "placeholder": "The observation supports...",
+              "help": "Use the size and scope of the evidence to limit the conclusion.",
+              "correct_answer": "The observation shows this bus arrived on time today, but it does not show that buses are always on time.",
+              "explanation": "A conclusion should not generalize beyond the evidence's time and sample.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["today", "this bus", "one bus"],
+                  ["does not show", "cannot conclude", "not enough to say"],
+                  ["always", "every bus", "all buses"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "reason-foundation-reassessment",
+          "title": "Check the idea independently",
+          "hint": "",
+          "task": {
+            "id": "reason-foundation-reassessment-task",
+            "type": "short_text",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "prompt": "A park team counts fewer litter items at one entrance on Tuesday than on Monday. What does this evidence show, and what broader claim would need more evidence?",
+            "placeholder": "The evidence shows...",
+            "help": "State the observation first, then keep the conclusion within its scope.",
+            "correct_answer": "The count was lower at that entrance on Tuesday; it does not establish that litter decreased throughout the whole park.",
+            "explanation": "The evidence is limited to one entrance and two days. A park-wide conclusion needs broader observations.",
+            "scoring_criteria": {
+              "required_groups": [
+                ["lower", "fewer"],
+                ["entrance", "tuesday", "one location"],
+                ["does not establish", "cannot conclude", "more evidence"],
+                ["whole park", "throughout the park", "all of the park"]
+              ]
+            }
+          }
+        }
+      },
+      "connection-building": {
+        "title": "Build the connections",
+        "introduction": "Trace how evidence bears on a claim and how an inference should stay within the evidence's limits.",
+        "comparison": {
+          "title": "Two kinds of support",
+          "first": "A measured change may support a claim about what changed.",
+          "second": "A conclusion about what caused the change needs evidence that addresses other explanations.",
+          "prompt": "What additional evidence would help distinguish a measured change from a supported claim about its cause?"
+        },
+        "why_it_matters": "A claim, its evidence, and an inference play different roles. Linking them carefully helps keep a conclusion proportional to what was actually observed.",
+        "activities": [
+          {
+            "id": "reason-connection-compare-practice",
+            "title": "Compare support and scope",
+            "instruction": "Imagine a survey of 20 library visitors finds that 15 support longer opening hours. Compare the survey evidence with a conclusion about all residents.",
+            "hint": "The sample describes the people surveyed; ask whether it represents the larger group in the conclusion.",
+            "task": {
+              "id": "reason-connection-compare-task",
+              "type": "short_text",
+              "required_concepts": ["claim", "evidence", "inference"],
+              "prompt": "What claim does the survey support most directly, and why is a claim about all residents broader?",
+              "placeholder": "The survey supports...",
+              "help": "Mention who was surveyed and who the broader claim describes.",
+              "correct_answer": "The survey supports that 15 of the 20 visitors surveyed preferred longer hours; it may not represent all residents.",
+              "explanation": "Evidence directly describes the sampled visitors. An inference about every resident goes beyond that sample unless it is representative.",
+              "scoring_criteria": {
+                "required_groups": [
+                  ["15 of 20", "15 of the 20", "15 visitors", "surveyed visitors"],
+                  ["sample", "people surveyed", "visitors"],
+                  ["all residents", "everyone", "broader"],
+                  ["may not represent", "not representative", "does not show"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "reason-connection-match-practice",
+            "title": "Match each reasoning link",
+            "instruction": "Match the reasoning task with the question it helps answer.",
+            "hint": "Evidence is compared with a claim; an inference should not exceed the evidence's scope.",
+            "task": {
+              "id": "reason-connection-match-task",
+              "type": "matching",
+              "required_concepts": ["claim", "evidence", "inference"],
+              "prompt": "Match each reasoning link to its guiding question.",
+              "prompts": [
+                {"id": "evidence-claim", "label": "Evidence and a claim"},
+                {"id": "inference-scope", "label": "Inference and evidence"}
+              ],
+              "choices": [
+                {"id": "support-question", "text": "Does the observation support, weaken, or leave the claim unresolved?"},
+                {"id": "scope-question", "text": "Does the conclusion go beyond what the evidence can show?"}
+              ],
+              "correct_answer": {
+                "evidence-claim": "support-question",
+                "inference-scope": "scope-question"
+              },
+              "explanation": "Evidence is evaluated in relation to a claim, and the inference must remain within the evidence's scope.",
+              "scoring_criteria": {
+                "matches": {
+                  "evidence-claim": "support-question",
+                  "inference-scope": "scope-question"
+                }
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "reason-connection-reassessment",
+          "title": "Check the connection independently",
+          "hint": "",
+          "task": {
+            "id": "reason-connection-reassessment-task",
+            "type": "matching",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "prompt": "A delivery log notes three late packages, and a manager concludes that every route is unreliable. Match each part with its reasoning role.",
+            "prompts": [
+              {"id": "observation", "label": "The log entry about three late packages"},
+              {"id": "conclusion", "label": "The manager's statement about every route"}
+            ],
+            "choices": [
+              {"id": "evidence", "text": "Evidence that can support or challenge a claim"},
+              {"id": "inference", "text": "An inference that should stay within the record's scope"}
+            ],
+            "correct_answer": {
+              "observation": "evidence",
+              "conclusion": "inference"
+            },
+            "explanation": "Evidence is the record considered in relation to a claim; the conclusion drawn from it is an inference.",
+            "scoring_criteria": {
+              "matches": {
+                "observation": "evidence",
+                "conclusion": "inference"
+              }
+            }
+          }
+        }
+      },
+      "integration-practice": {
+        "title": "Practise combining the ideas",
+        "introduction": "Organize the reasoning before deciding whether the evidence supports the claim.",
+        "structured_steps": [
+          "State the exact claim being tested.",
+          "List what the evidence directly records and how it was collected.",
+          "Decide how far the inference can go and name any limits."
+        ],
+        "partial_solution": {
+          "title": "Start a reasoning outline",
+          "prompt": "A school tries a new study-planning app in one class. Test scores rise that term, but there is no comparison class.",
+          "steps": [
+            "Claim under review: the app caused the score increase.",
+            "Evidence: scores rose in one class during the term.",
+            "Now consider whether the design rules out other explanations before judging causation."
+          ]
+        },
+        "activities": [
+          {
+            "id": "reason-integration-guided-practice",
+            "title": "Guided integration challenge",
+            "instruction": "A community centre surveys 30 people who attend its evening classes. Twenty-four prefer later classes. It concludes that all people in the town want later hours.",
+            "hint": "Separate the preference recorded from the claim about people who were not surveyed.",
+            "task": {
+              "id": "reason-integration-guided-task",
+              "type": "application",
+              "required_concepts": ["claim", "evidence", "inference"],
+              "prompt": "Does the evidence support the town-wide conclusion? Explain what it supports and one limitation.",
+              "approaches": [
+                {"id": "check-sample-scope", "text": "Compare who was surveyed with the group named in the conclusion."},
+                {"id": "generalize-majority", "text": "Apply the majority response directly to everyone in town."}
+              ],
+              "answer_prompt": "State whether the conclusion is supported.",
+              "answer_placeholder": "The survey does / does not...",
+              "explanation_prompt": "Explain what the evidence shows and where the inference goes too far.",
+              "explanation_placeholder": "The sample includes..., so...",
+              "correct_answer": "The survey shows that 24 of the 30 class attendees preferred later hours, but it does not establish what all town residents want.",
+              "explanation": "The evidence is about people who attend the centre's classes. That group may not represent the town, so the conclusion is broader than the sample supports.",
+              "scoring_criteria": {
+                "approach_id": "check-sample-scope",
+                "answer_required_groups": [
+                  ["does not", "not establish", "not support"],
+                  ["24", "twenty four"],
+                  ["all town", "town residents", "all residents"]
+                ],
+                "explanation_groups": [
+                  ["class attendees", "class", "centre"],
+                  ["sample", "survey"],
+                  ["not represent", "broader", "goes beyond"],
+                  ["evidence", "conclusion"]
+                ]
+              }
+            }
+          },
+          {
+            "id": "reason-integration-independent-practice",
+            "title": "Similar problem, try independently",
+            "instruction": "A neighborhood group plants trees on one street. Residents on that street report less traffic noise. The group concludes that tree planting reduced noise across the entire district.",
+            "hint": "Check which locations and people the observations cover before extending the conclusion.",
+            "task": {
+              "id": "reason-integration-independent-task",
+              "type": "application",
+              "required_concepts": ["claim", "evidence", "inference"],
+              "prompt": "Does the evidence support the district-wide conclusion? Explain the scope of the evidence.",
+              "approaches": [
+                {"id": "limit-location", "text": "Compare the observed street with the entire district in the claim."},
+                {"id": "assume-general", "text": "Assume one street represents every location."}
+              ],
+              "answer_prompt": "State whether the district-wide conclusion is established.",
+              "answer_placeholder": "The observations...",
+              "explanation_prompt": "Explain how the evidence limits the inference.",
+              "explanation_placeholder": "The reports are from..., so...",
+              "correct_answer": "The reports describe residents on one street; they cannot establish that noise fell across the entire district or that trees caused it.",
+              "explanation": "The location and people observed are limited, and there is no comparison establishing a cause. The conclusion exceeds what these reports show.",
+              "scoring_criteria": {
+                "approach_id": "limit-location",
+                "answer_required_groups": [
+                  ["one street", "single street"],
+                  ["does not establish", "do not establish", "cannot establish", "not established", "cannot conclude"],
+                  ["district", "entire district"]
+                ],
+                "explanation_groups": [
+                  ["reports", "residents"],
+                  ["limited", "scope", "one street"],
+                  ["cause", "caused", "comparison"],
+                  ["conclusion", "inference"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "reason-integration-reassessment",
+          "title": "Independent integration reassessment",
+          "hint": "",
+          "task": {
+            "id": "reason-integration-reassessment-task",
+            "type": "application",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "prompt": "A museum adds audio guides and records that visitors stayed longer on one opening weekend than the weekend before. It claims the guides caused every visitor to become more engaged. Does the evidence support that conclusion?",
+            "approaches": [
+              {"id": "separate-record-and-claim", "text": "Distinguish the observed change from the broad causal conclusion."},
+              {"id": "accept-before-after", "text": "Treat the timing as proof of the cause."}
+            ],
+            "answer_prompt": "State what the records establish.",
+            "answer_placeholder": "The records show..., but...",
+            "explanation_prompt": "Explain one limit of the evidence and inference.",
+            "explanation_placeholder": "A before-and-after record...",
+            "correct_answer": "The records show visitors stayed longer that weekend, but they cannot establish that the guides caused it or that every visitor was more engaged.",
+            "explanation": "The evidence is a before-and-after comparison, which leaves other explanations possible; time spent is not by itself proof of engagement for every visitor.",
+            "scoring_criteria": {
+              "approach_id": "separate-record-and-claim",
+              "answer_required_groups": [
+                ["stayed longer", "more time"],
+                ["does not establish", "do not establish", "cannot establish", "does not prove"],
+                ["guides caused", "caused"],
+                ["every visitor", "all visitors"]
+              ],
+              "explanation_groups": [
+                ["before and after", "weekend before"],
+                ["other explanation", "other explanations", "other factor"],
+                ["time spent", "engagement"],
+                ["evidence", "records"]
+              ]
+            }
+          }
+        }
+      },
+      "transfer-practice": {
+        "title": "Carry the reasoning to a new context",
+        "introduction": "Use the same claim-evidence-inference checks in a setting that looks different from the examples you have already seen.",
+        "new_context": "A sports club introduces water stations. Three players say practice felt easier, and the club claims the stations improved endurance for all members.",
+        "reflection_prompt": "Compare this situation with a familiar claim-and-evidence problem. What is the claim, what is observed, and what can the evidence support?",
+        "activities": [
+          {
+            "id": "reason-transfer-concepts-practice",
+            "title": "Choose the concepts that apply",
+            "instruction": "Identify the reasoning concepts needed to assess the club's conclusion.",
+            "hint": "Separate the club's statement from the three players' reports and the conclusion drawn from them.",
+            "task": {
+              "id": "reason-transfer-concepts-task",
+              "type": "concept_select",
+              "required_concepts": ["claim", "evidence", "inference"],
+              "prompt": "Select the concepts needed to evaluate the conclusion.",
+              "help": "Choose all that apply.",
+              "options": [
+                {"id": "claim", "text": "Claim"},
+                {"id": "evidence", "text": "Evidence"},
+                {"id": "inference", "text": "Inference"},
+                {"id": "ratio", "text": "Ratio"}
+              ],
+              "correct_answer": ["claim", "evidence", "inference"],
+              "explanation": "The club makes a claim, cites player reports as evidence, and draws a broader inference about all members.",
+              "scoring_criteria": {"expected_ids": ["claim", "evidence", "inference"]}
+            }
+          },
+          {
+            "id": "reason-transfer-independent-practice",
+            "title": "Evaluate and reflect",
+            "instruction": "Decide whether the reports establish the club's conclusion. Compare this reasoning with a familiar assessment example.",
+            "hint": "Ask how many players reported a change, how it was measured, and whether there is evidence about all members.",
+            "task": {
+              "id": "reason-transfer-independent-task",
+              "type": "application",
+              "required_concepts": ["claim", "evidence", "inference"],
+              "prompt": "Does the evidence establish that the water stations improved endurance for all members? Explain and compare the scope with a familiar evidence problem.",
+              "approaches": [
+                {"id": "check-report-scope", "text": "Compare the three reports with the claim about all members."},
+                {"id": "generalize-reports", "text": "Assume the reports describe every member."}
+              ],
+              "answer_prompt": "State what the reports can establish.",
+              "answer_placeholder": "The reports show..., but...",
+              "explanation_prompt": "Explain the scope and reflect on how this resembles a familiar evidence problem.",
+              "explanation_placeholder": "Only..., so...",
+              "correct_answer": "The reports show that three players felt practice was easier; they do not establish improved endurance for all members or that the stations caused it.",
+              "explanation": "Three self-reports are limited evidence about a small group. The conclusion about all members and a causal effect goes beyond what was observed.",
+              "scoring_criteria": {
+                "approach_id": "check-report-scope",
+                "answer_required_groups": [
+                  ["three players", "3 players"],
+                  ["does not establish", "not establish", "cannot conclude"],
+                  ["all members", "every member"]
+                ],
+                "explanation_groups": [
+                  ["self-report", "reports", "players"],
+                  ["small group", "limited", "scope"],
+                  ["caused", "cause", "causal"],
+                  ["evidence", "inference", "claim"]
+                ]
+              }
+            }
+          }
+        ],
+        "reassessment": {
+          "id": "reason-transfer-reassessment",
+          "title": "Independent transfer reassessment",
+          "hint": "",
+          "task": {
+            "id": "reason-transfer-reassessment-task",
+            "type": "application",
+            "required_concepts": ["claim", "evidence", "inference"],
+            "prompt": "A town installs reflective signs on one road. Reports of near misses fall there during the next month, and officials claim the signs made all roads safer. Does the evidence support the town-wide causal claim?",
+            "approaches": [
+              {"id": "limit-road-and-cause", "text": "Compare the observed road and time period with the town-wide causal claim."},
+              {"id": "generalize-change", "text": "Treat the decrease on one road as proof for all roads."}
+            ],
+            "answer_prompt": "State what the reports establish.",
+            "answer_placeholder": "The reports show..., but...",
+            "explanation_prompt": "Explain how the scope of the evidence affects the inference.",
+            "explanation_placeholder": "The reports cover..., so...",
+            "correct_answer": "The reports show fewer near misses on one road during one month, but they cannot establish that the signs caused the change or made all roads safer.",
+            "explanation": "The evidence is limited to one road and one month. A town-wide causal claim needs broader and more controlled evidence.",
+            "scoring_criteria": {
+              "approach_id": "limit-road-and-cause",
+              "answer_required_groups": [
+                ["one road", "single road"],
+                ["does not establish", "do not establish", "cannot establish", "does not prove"],
+                ["caused", "cause"],
+                ["all roads", "town wide", "town-wide"]
+              ],
+              "explanation_groups": [
+                ["one road", "one month"],
+                ["limited", "scope"],
+                ["controlled", "comparison", "broader"],
+                ["claim", "inference"]
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]
